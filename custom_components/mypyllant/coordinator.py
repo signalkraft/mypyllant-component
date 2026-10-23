@@ -40,6 +40,7 @@ from custom_components.mypyllant.const import (
 from custom_components.mypyllant.utils import (
     is_quota_exceeded_exception,
     extract_quota_duration,
+    is_transient_login_error,
 )
 from custom_components.mypyllant.recovery import SetupRecovery
 from multidict import CIMultiDict, CIMultiDictProxy
@@ -223,6 +224,10 @@ class MyPyllantCoordinator(DataUpdateCoordinator):
         try:
             await self.api.login()
         except (AuthenticationFailed, LoginEndpointInvalid, RealmInvalid) as e:
+            if is_transient_login_error(e):
+                raise UpdateFailed(
+                    f"myVAILLANT login is currently not available: {e.__cause__}"
+                ) from e
             raise ConfigEntryAuthFailed(
                 f"Could not log in to myVAILLANT as {self.api.username}"
             ) from e

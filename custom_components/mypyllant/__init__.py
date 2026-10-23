@@ -7,7 +7,6 @@ try:
     import probatio as vol  # Home Assistant >= 2026.12
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
-from aiohttp.client_exceptions import ClientResponseError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import (
@@ -47,6 +46,7 @@ from .const import (
     DEFAULT_UPDATE_INTERVAL_DAILY,
 )
 from .coordinator import SystemCoordinator, DailyDataCoordinator
+from .utils import is_transient_login_error
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -93,16 +93,6 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry):
     return True
 
 
-def _is_transient_login_error(exc: Exception) -> bool:
-    """Outages must not ask the user to re-enter valid credentials"""
-    if isinstance(exc, AuthenticationFailed):
-        return str(exc) == "Could not get login URL"
-    cause = exc.__cause__
-    return isinstance(cause, ClientResponseError) and (
-        cause.status >= 500 or cause.status == 429
-    )
-
-
 async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Reload the config entry after its options were changed."""
     await hass.config_entries.async_reload(entry.entry_id)
@@ -139,7 +129,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass.data[DOMAIN].pop(entry.entry_id, None)
         if isinstance(
             e, (AuthenticationFailed, LoginEndpointInvalid, RealmInvalid)
-        ) and not _is_transient_login_error(e):
+        ) and not is_transient_login_error(e):
             raise ConfigEntryAuthFailed from e
         delay = recovery.record_setup_failure()
         raise ConfigEntryNotReady(
