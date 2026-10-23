@@ -274,3 +274,34 @@ async def test_ambisense_device_unique_id(
                 expected |= {f"{prefix}_low_bat", f"{prefix}_unreach"}
         assert {e.unique_id for e in entities} == expected
         await mocked_api.aiohttp_session.close()
+
+
+@pytest.mark.parametrize(
+    "online_state,expected", [("ONLINE", True), ("OFFLINE", False), (None, None)]
+)
+async def test_control_online_without_connection_status(
+    mypyllant_aioresponses,
+    mocked_api: MyPyllantAPI,
+    system_coordinator_mock: SystemCoordinator,
+    online_state,
+    expected,
+):
+    """
+    The connection status is only fetched with an option, which is disabled by default.
+    The online state of the home is used instead, see
+    https://github.com/signalkraft/mypyllant-component/issues/500
+    """
+    test_data = load_test_data(DATA_DIR / "heatpump_heat_curve")
+    with mypyllant_aioresponses(test_data) as _:
+        system_coordinator_mock.data = (
+            await system_coordinator_mock._async_update_data()
+        )
+        system = system_coordinator_mock.data[0]
+        system.connected = None
+        system.diagnostic_trouble_codes = None
+        system.home.extra_fields.pop("online_state", None)
+        if online_state is not None:
+            system.home.extra_fields["online_state"] = online_state
+        assert ControlOnline(0, system_coordinator_mock).is_on is expected
+        assert ControlError(0, system_coordinator_mock).is_on is None
+        await mocked_api.aiohttp_session.close()

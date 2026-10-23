@@ -620,9 +620,13 @@ class VentilationEntity(CoordinatorEntity):
 
     @property
     def name_prefix(self) -> str:
-        vname = [d for d in self.system.devices if d.type == "ventilation"][
-            0
-        ].name_display
+        devices = [d for d in self.system.devices if d.type == "ventilation"]
+        # Not every system lists the ventilation unit in its devices
+        vname = (
+            devices[self.ventilation_index].name_display
+            if len(devices) > self.ventilation_index
+            else str(self.ventilation_index)
+        )
         return f"{self.system.home.home_name or self.system.home.nomenclature} Ventilation {vname}"
 
     @property
