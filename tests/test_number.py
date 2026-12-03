@@ -1,3 +1,4 @@
+from homeassistant.helpers.device_registry import DeviceInfo
 from unittest import mock
 
 import pytest
@@ -62,7 +63,7 @@ async def test_ventilation_maximum_fan_stage(
         assert isinstance(number.native_value, int)
         assert fan_stage_type.title() in number.name
         assert number.unique_id.endswith(f"_maximum_{fan_stage_type.lower()}_fan_stage")
-        assert isinstance(number.device_info, dict)
+        assert isinstance(number.device_info, DeviceInfo)
         # State must be the numeric value, not a climate HVAC mode
         assert number.state == number.native_value
 

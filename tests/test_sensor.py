@@ -115,7 +115,7 @@ async def test_ambisense_room_sensors(
 
         assert temperature.native_value == 16.9
         assert humidity.native_value is None
-        assert temperature.device_info["identifiers"] == {
+        assert temperature.device_info.identifiers == {
             (DOMAIN, "e89f1adbbd1d543633bc749643814ea0cc6f_room_0")
         }
         assert temperature.unique_id.endswith("_temperature")
