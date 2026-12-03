@@ -60,7 +60,7 @@ async def test_system_binary_sensors(
             await system_coordinator_mock._async_update_data()
         )
         system = SystemControlEntity(0, system_coordinator_mock)
-        assert isinstance(system.device_info, dict)
+        assert isinstance(system.device_info, DeviceInfo)
 
         circuit = CircuitEntity(0, 0, system_coordinator_mock)
         assert isinstance(circuit.device_info, DeviceInfo)
