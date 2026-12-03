@@ -58,15 +58,14 @@ and [attach it to an issue](https://github.com/signalkraft/myPyllant/issues/new/
 
 !!! warning
 
-    You need at least Python 3.13 and [uv installed](https://docs.astral.sh/uv/getting-started/installation/)
+    You need at least Python 3.14 and [uv installed](https://docs.astral.sh/uv/getting-started/installation/)
 
 Fork and clone the [mypyllant-component repository](https://github.com/signalkraft/mypyllant-component), then from
 within the directory run:
 
 ```shell
 uv sync
-uv tool install pre-commit --with pre-commit-uv
-pre-commit install
+uv run prek install
 # Make your changes
 git commit -m ...  # Code formatting, analysis, and tests are run automatically before the commit
 ```
@@ -116,14 +115,13 @@ docker run -v $(pwd)/docs:/docs -ti mkdocs build
 
 !!! warning
 
-    You need at least Python 3.13 and [uv installed](https://docs.astral.sh/uv/getting-started/installation/)
+    You need at least Python 3.14 and [uv installed](https://docs.astral.sh/uv/getting-started/installation/)
 
 Fork and clone the [myPyllant repository](https://github.com/signalkraft/myPyllant), then from within the directory run:
 
 ```shell
 uv sync
-uv tool install pre-commit --with pre-commit-uv
-pre-commit install
+uv run prek install
 # Make your changes
 git commit -m ...  # Code formatting, analysis, and tests are run automatically before the commit
 ```
