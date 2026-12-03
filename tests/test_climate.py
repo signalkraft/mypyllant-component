@@ -1,3 +1,4 @@
+import json
 from homeassistant.helpers.device_registry import DeviceInfo
 from unittest import mock
 
@@ -188,6 +189,14 @@ async def test_ambisense_climate(
         assert ambisense.native_target_temperature == ambisense.target_temperature
         assert ambisense._attr_native_temperature_unit == ambisense.temperature_unit
         assert isinstance(ambisense.extra_state_attributes["devices"][0]["name"], str)
+        time_program = ambisense.extra_state_attributes["time_program"]
+        assert isinstance(time_program, dict)
+        assert isinstance(time_program["monday"], list)
+        assert set(time_program["monday"][0]) == {
+            "start_time",
+            "temperature_setpoint",
+        }
+        assert isinstance(json.dumps(time_program), str)
 
         await ambisense.async_turn_on()
         await ambisense.async_turn_off()
