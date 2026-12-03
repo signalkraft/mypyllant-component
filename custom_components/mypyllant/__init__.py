@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime as dt, timedelta
-import voluptuous as vol
+
+try:
+    import probatio as vol  # Home Assistant >= 2026.12
+except ImportError:
+    import voluptuous as vol  # type: ignore[no-redef]
 from aiohttp.client_exceptions import ClientResponseError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform

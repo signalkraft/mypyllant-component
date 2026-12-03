@@ -2,7 +2,10 @@ import logging
 from collections.abc import Mapping
 from typing import Any
 
-import voluptuous as vol
+try:
+    import probatio as vol  # Home Assistant >= 2026.12
+except ImportError:
+    import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant.components.water_heater import (
     WaterHeaterEntity,
     WaterHeaterEntityFeature,
@@ -94,7 +97,7 @@ class DomesticHotWaterEntity(CoordinatorEntity, WaterHeaterEntity):
     # the native_* members and does not flag a class providing both, older
     # releases (hacs.json allows 2026.3+) still read the old names.
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_temperature_unit = UnitOfTemperature.CELSIUS  # type: ignore[misc]
 
     def __init__(self, system_index, dhw_index, coordinator, data) -> None:
         """Initialize entity."""
@@ -199,8 +202,8 @@ class DomesticHotWaterEntity(CoordinatorEntity, WaterHeaterEntity):
             return None
 
     # Names read by Home Assistant < 2026.11 (see _attr_native_temperature_unit)
-    target_temperature = native_target_temperature
-    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature  # type: ignore[misc]
+    current_temperature = native_current_temperature  # type: ignore[misc]
 
     @property
     def min_temp(self) -> float:

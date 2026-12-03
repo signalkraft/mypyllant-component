@@ -107,7 +107,7 @@ class SystemCoordinatorEntity(CoordinatorEntity):
 
     @property
     def device_info(self) -> DeviceInfo | None:
-        return {"identifiers": {(DOMAIN, self.id_infix)}}
+        return DeviceInfo(identifiers={(DOMAIN, self.id_infix)})
 
 
 class HolidayEntity(SystemCoordinatorEntity):

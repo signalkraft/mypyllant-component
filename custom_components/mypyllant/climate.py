@@ -6,7 +6,10 @@ from dataclasses import asdict
 from datetime import datetime, timedelta
 from typing import Any
 
-import voluptuous as vol
+try:
+    import probatio as vol  # Home Assistant >= 2026.12
+except ImportError:
+    import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant.components.climate import (
     ClimateEntity,
     ClimateEntityFeature,
@@ -351,7 +354,7 @@ class ZoneClimate(CoordinatorEntity, ClimateEntity):
     # the native_* members and does not flag a class providing both, older
     # releases (hacs.json allows 2026.3+) still read the old names.
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_temperature_unit = UnitOfTemperature.CELSIUS  # type: ignore[misc]
     _attr_target_temperature_step = 0.5
     _enable_turn_on_off_backwards_compatibility = False
 
@@ -675,10 +678,10 @@ class ZoneClimate(CoordinatorEntity, ClimateEntity):
         return self.zone.current_room_temperature
 
     # Names read by Home Assistant < 2026.11 (see _attr_native_temperature_unit)
-    target_temperature = native_target_temperature
-    target_temperature_low = native_target_temperature_low
-    target_temperature_high = native_target_temperature_high
-    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature  # type: ignore[misc]
+    target_temperature_low = native_target_temperature_low  # type: ignore[misc]
+    target_temperature_high = native_target_temperature_high  # type: ignore[misc]
+    current_temperature = native_current_temperature  # type: ignore[misc]
 
     @property
     def current_humidity(self) -> float | None:
@@ -988,7 +991,7 @@ class AmbisenseClimate(AmbisenseCoordinatorEntity, ClimateEntity):
     coordinator: SystemCoordinator
     # Both names, see ZoneClimate
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_temperature_unit = UnitOfTemperature.CELSIUS  # type: ignore[misc]
     _attr_hvac_modes = list(
         set([v for v in AMBISENSE_ROOM_OPERATION_MODE_MAP.values()])
     )
@@ -1101,8 +1104,8 @@ class AmbisenseClimate(AmbisenseCoordinatorEntity, ClimateEntity):
         return self.room.room_configuration.current_temperature
 
     # Names read by Home Assistant < 2026.11 (see ZoneClimate)
-    target_temperature = native_target_temperature
-    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature  # type: ignore[misc]
+    current_temperature = native_current_temperature  # type: ignore[misc]
 
     @property
     def current_humidity(self) -> float | None:

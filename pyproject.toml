@@ -20,7 +20,7 @@ test = [
     "polyfactory~=3.3.0",
     "PyYAML~=6.0.1",
     # Need specific versions
-    "pytest-homeassistant==2026.11.0",
+    "pytest-homeassistant==2026.12.0",
     # Test tooling
     "freezegun",
     "pytest",

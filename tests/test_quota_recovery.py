@@ -4,7 +4,7 @@ from unittest import mock
 import pytest
 from aiohttp import RequestInfo
 from aiohttp.client_exceptions import ClientResponseError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import UpdateFailed
