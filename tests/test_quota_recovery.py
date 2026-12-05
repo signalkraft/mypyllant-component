@@ -9,6 +9,7 @@ from pytest_homeassistant.common import MockConfigEntry
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from myPyllant.api import AmbisenseNoFacilityError
+from myPyllant.enums import ControlIdentifier
 from myPyllant.http_client import AuthenticationFailed, LoginEndpointInvalid
 
 from custom_components.mypyllant import async_setup_entry
@@ -229,6 +230,9 @@ async def test_ambisense_error_keeps_system_data(hass, entry):
     coordinator = SystemCoordinator(hass, mock.Mock(), entry, None)
     coordinator.homes = [mock.Mock()]
     coordinator._refresh_session = mock.AsyncMock()
+    coordinator.api.get_control_identifier = mock.AsyncMock(
+        return_value=ControlIdentifier.TLI
+    )
     systems = [mock.Mock()]
 
     async def rooms_fail():
