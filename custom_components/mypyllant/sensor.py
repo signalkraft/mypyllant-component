@@ -358,7 +358,10 @@ def register_scf_schedule_service(hass: HomeAssistant, config: ConfigEntry) -> N
 
     Only when scf systems exist. The set_schedule handler lives on ScfSensor; HA resolves
     the target (the schedule sensor) to the entity itself."""
-    import voluptuous as vol
+    try:
+        import probatio as vol  # Home Assistant >= 2026.12
+    except ImportError:
+        import voluptuous as vol  # type: ignore[no-redef]
     from homeassistant.helpers import entity_platform
 
     coordinator: SystemCoordinator = hass.data[DOMAIN][config.entry_id][
