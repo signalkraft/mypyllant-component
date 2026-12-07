@@ -164,23 +164,34 @@ class MyPyllantCoordinator(DataUpdateCoordinator):
         if self._recovery:
             self._recovery.clear_blocked(self.__class__.__name__)
 
+    @property
+    def _refresh_lock(self) -> asyncio.Lock:
+        """
+        Lock shared by all coordinators of an entry, so only one token refresh runs at a time
+        """
+        if "refresh_lock" not in self.hass_data:
+            self.hass_data["refresh_lock"] = asyncio.Lock()
+        return self.hass_data["refresh_lock"]
+
     async def _refresh_session(self):
-        if (
-            self.api.oauth_session_expires is None
-            or self.api.oauth_session_expires
-            < dt.now(timezone.utc) + timedelta(seconds=180)
-        ):
-            _LOGGER.debug("Refreshing token for %s", self.api.username)
-            await self.api.refresh_token()
-        else:
-            delta = self.api.oauth_session_expires - (
-                dt.now(timezone.utc) + timedelta(seconds=180)
-            )
-            _LOGGER.debug(
-                "Waiting %ss until token refresh for %s",
-                delta.seconds,
-                self.api.username,
-            )
+        # Parallel refreshes would send the same refresh token twice and lose the session (#497)
+        async with self._refresh_lock:
+            if (
+                self.api.oauth_session_expires is None
+                or self.api.oauth_session_expires
+                < dt.now(timezone.utc) + timedelta(seconds=180)
+            ):
+                _LOGGER.debug("Refreshing token for %s", self.api.username)
+                await self.api.refresh_token()
+            else:
+                delta = self.api.oauth_session_expires - (
+                    dt.now(timezone.utc) + timedelta(seconds=180)
+                )
+                _LOGGER.debug(
+                    "Waiting %ss until token refresh for %s",
+                    delta.seconds,
+                    self.api.username,
+                )
 
     async def async_request_refresh_delayed(self, delay=None):
         """
