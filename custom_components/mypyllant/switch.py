@@ -37,6 +37,8 @@ async def async_setup_entry(
 
     sensors: EntityList[SwitchEntity] = EntityList()
     for index, system in enumerate(coordinator.data):
+        if system.is_read_only:
+            continue
         sensors.append(lambda: SystemHolidaySwitch(index, coordinator, config))
         if system.eebus:
             sensors.append(lambda: SystemEebusSwitch(index, coordinator))

@@ -39,6 +39,8 @@ async def async_setup_entry(
 
     sensors: EntityList[DateTimeEntity] = EntityList()
     for index, system in enumerate(coordinator.data):
+        if system.is_read_only:
+            continue
         sensors.append(
             lambda: SystemHolidayStartDateTimeEntity(index, coordinator, config)
         )

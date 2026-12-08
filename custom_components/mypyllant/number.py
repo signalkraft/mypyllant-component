@@ -38,6 +38,8 @@ async def async_setup_entry(
 
     sensors: EntityList[NumberEntity] = EntityList()
     for index, system in enumerate(coordinator.data):
+        if system.is_read_only:
+            continue
         sensors.append(lambda: SystemHolidayDurationNumber(index, coordinator))
         if system.is_cooling_allowed:
             sensors.append(lambda: SystemManualCoolingDays(index, coordinator))

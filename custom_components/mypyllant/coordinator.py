@@ -409,9 +409,12 @@ class DailyDataCoordinator(MyPyllantCoordinator):
         try:
             if (
                 "system_coordinator" not in self.hass_data
-                or not self.hass_data["system_coordinator"].data
+                or self.hass_data["system_coordinator"].data is None
             ):
                 raise UpdateFailed("No systems available for daily data fetch")
+            if not self.hass_data["system_coordinator"].data:
+                # The account has no supported systems, nothing to fetch
+                return {}
             await self._refresh_session()
             data: dict[str, SystemWithDeviceData] = {}
             for system in self.hass_data["system_coordinator"].data:
