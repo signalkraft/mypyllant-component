@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Checks that manifest.json, pyproject.toml and (optionally) a tag agree on the
+# component version and the myPyllant requirement.
+# Usage: scripts/check-version [tag]
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+manifest="custom_components/mypyllant/manifest.json"
+manifest_version="$(jq -r .version "$manifest")"
+pyproject_version="$(sed -nE 's/^version = "(.*)"/\1/p' pyproject.toml)"
+manifest_pin="$(jq -r '.requirements[] | select(startswith("myPyllant=="))' "$manifest")"
+pyproject_pin="$(grep -oE 'myPyllant==[^"]+' pyproject.toml)"
+tag="${1:-}"
+
+errors=0
+fail() {
+    echo "::error::$1" >&2
+    errors=1
+}
+
+[ "$manifest_version" = "v$pyproject_version" ] ||
+    fail "Version mismatch: $manifest has $manifest_version, pyproject.toml has $pyproject_version"
+[ "$manifest_pin" = "$pyproject_pin" ] ||
+    fail "myPyllant mismatch: $manifest requires $manifest_pin, pyproject.toml requires $pyproject_pin"
+[ -z "$tag" ] || [ "$tag" = "$manifest_version" ] ||
+    fail "Tag $tag doesn't match $manifest version $manifest_version"
+
+[ "$errors" = 0 ] && echo "Version $manifest_version, $manifest_pin"
+exit "$errors"

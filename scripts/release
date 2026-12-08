@@ -4,6 +4,8 @@ set -e
 
 version="$(jq -r .version custom_components/mypyllant/manifest.json)"
 
+"$(dirname "$0")/check-version" "$version"
+
 git tag "$version"
 git push origin "$version"
 
