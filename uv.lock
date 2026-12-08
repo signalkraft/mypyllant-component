@@ -1538,20 +1538,20 @@ wheels = [
 
 [[package]]
 name = "mypyllant"
-version = "0.9.20"
+version = "0.9.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4f/85/e17be882e9ebe8ad744dfd9d32eb7df1bf23978ba664ce24cb22bc69704f/mypyllant-0.9.20.tar.gz", hash = "sha256:13709007b6d478ba0504f46c5d149571a6efea3f711320838e8c8c40bf9e1223", size = 288105, upload-time = "2026-12-08T17:19:16.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/69/69d49b6de1640261f753e6d2612a3802af5e4148c6b9db867b67d8512f73/mypyllant-0.9.21.tar.gz", hash = "sha256:e33620c8e09c0920b2694411ce9d193499976ea2f5276e9078efa7ddb9b3b74d", size = 288637, upload-time = "2026-12-08T19:54:38.483Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/27/25f78c62855a5a1b911b7d4410066eba6d794a019fc6257040545ee2ed99/mypyllant-0.9.20-py3-none-any.whl", hash = "sha256:24500093089b6d21cc16ade4f30c204ec07bac901d809fc67540e8f46cbb75fa", size = 188925, upload-time = "2026-12-08T17:19:15.367Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/50/954dbb420ee3e84e2dd416635cf3ce5dfdcc0158cbbef5ab8314b73a5ce3/mypyllant-0.9.21-py3-none-any.whl", hash = "sha256:4b4ffbadb05f1921c540753344f2f9c5c9ef5bf2399a6ae8e2ae3c76a2353868", size = 189504, upload-time = "2026-12-08T19:54:37.043Z" },
 ]
 
 [[package]]
 name = "mypyllant-component"
-version = "0.9.22"
+version = "0.9.23"
 source = { virtual = "." }
 dependencies = [
     { name = "mypyllant" },
@@ -1594,7 +1594,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mypyllant", specifier = "==0.9.20" },
+    { name = "mypyllant", specifier = "==0.9.21" },
     { name = "requests", specifier = ">=2.32.0" },
 ]
 
