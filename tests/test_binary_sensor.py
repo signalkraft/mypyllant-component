@@ -244,7 +244,7 @@ async def test_ambisense_device_unavailable_when_missing(
                 assert entity.is_on is None
                 # Properties read by Home Assistant while unavailable must not raise
                 assert isinstance(entity.name, str)
-                assert isinstance(entity.device_info, dict)
+                assert isinstance(entity.device_info, DeviceInfo)
             else:
                 assert entity.available is True
         assert [e.unique_id for e in entities] == unique_ids
