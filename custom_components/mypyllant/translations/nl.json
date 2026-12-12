@@ -41,6 +41,7 @@
         "data": {
           "update_interval": "Seconden tussen updates (verkleint het risico op 'quota overschreden'-fouten en tijdelijke verbanningen)",
           "update_interval_daily": "Seconden tussen updates van energiegegevens (verlagen van het risico op 'quota overschreden'-fouten en tijdelijke verbanningen)",
+          "refresh_energy_nightly": "Energiegegevens één keer per nacht om 00:30 vernieuwen (alleen zonder seconden tussen updates van energiegegevens)",
           "refresh_delay": "Vertraging in seconden voordat gegevens worden vernieuwd na updates",
           "quick_veto_duration": "Standaardduur in uren voor quick veto",
           "holiday_duration": "Standaardduur in dagen voor de afwezigheidsmodus",
@@ -56,6 +57,9 @@
           "fetch_eebus": "Haal EEBUS-gegevens op"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Stel seconden tussen updates van energiegegevens of de nachtelijke vernieuwing in, niet allebei"
     }
   }
 }

@@ -3,6 +3,7 @@ from myPyllant.enums import ZoneOperatingType
 DOMAIN = "mypyllant"
 OPTION_UPDATE_INTERVAL = "update_interval"
 OPTION_UPDATE_INTERVAL_DAILY = "update_interval_daily"
+OPTION_REFRESH_ENERGY_NIGHTLY = "refresh_energy_nightly"
 OPTION_REFRESH_DELAY = "refresh_delay"
 OPTION_DEFAULT_QUICK_VETO_DURATION = "quick_veto_duration"
 OPTION_DEFAULT_HOLIDAY_DURATION = "holiday_duration"
@@ -24,6 +25,7 @@ OPTION_FETCH_EEBUS = "fetch_eebus"
 OPTION_FETCH_AMBISENSE_CAPABILITY = "fetch_ambisense_capability"
 DEFAULT_UPDATE_INTERVAL = 30 * 60  # in seconds
 DEFAULT_UPDATE_INTERVAL_DAILY = None  # Optional, in seconds
+DEFAULT_REFRESH_ENERGY_NIGHTLY = False
 DEFAULT_REFRESH_DELAY = 5  # in seconds
 DEFAULT_MANUAL_COOLING_DURATION = 30  # in days
 DEFAULT_COUNTRY = "germany"

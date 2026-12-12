@@ -72,6 +72,7 @@
         "data": {
           "update_interval": "Seconds between updates (lowering risks 'quota exceeded' errors and temporary bans)",
           "update_interval_daily": "Seconds between energy data updates (lowering risks 'quota exceeded' errors and temporary bans)",
+          "refresh_energy_nightly": "Refresh energy data once per night at 00:30 (only without seconds between energy data updates)",
           "refresh_delay": "Delay in seconds before refreshing data after updates",
           "quick_veto_duration": "Default duration in hours for quick veto",
           "holiday_duration": "Default duration in days for away mode",
@@ -88,6 +89,9 @@
           "fetch_eebus": "Fetch EEBUS Data"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Set either seconds between energy data updates or the nightly energy data refresh, not both"
     }
   },
   "exceptions": {

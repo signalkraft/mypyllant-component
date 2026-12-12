@@ -41,6 +41,7 @@
         "data": {
           "update_interval": "Secondes entre les mises à jour (abaisser risque des erreurs de 'quota dépassé' et d'interdictions temporaires)",
           "update_interval_daily": "Secondes entre les mises à jour de données d'énergie (abaisser risque des erreurs de 'quota dépassé' et d'interdictions temporaires)",
+          "refresh_energy_nightly": "Actualiser les données d'énergie une fois par nuit à 00:30 (uniquement sans secondes entre les mises à jour de données d'énergie)",
           "refresh_delay": "Délai en secondes avant le rafraîchissement des données après des mises à jour",
           "quick_veto_duration": "Durée par défaut en heures pour le Boost temporaire",
           "holiday_duration": "Durée par défaut en jours pour le mode Absent",
@@ -57,6 +58,9 @@
           "fetch_eebus": "Récupérer les données EEBUS"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Définissez soit les secondes entre les mises à jour de données d'énergie, soit l'actualisation nocturne, pas les deux"
     }
   }
 }

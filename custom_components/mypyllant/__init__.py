@@ -44,6 +44,8 @@ from .const import (
     SERVICE_REPORT,
     OPTION_UPDATE_INTERVAL_DAILY,
     DEFAULT_UPDATE_INTERVAL_DAILY,
+    OPTION_REFRESH_ENERGY_NIGHTLY,
+    DEFAULT_REFRESH_ENERGY_NIGHTLY,
 )
 from .coordinator import SystemCoordinator, DailyDataCoordinator
 from .utils import RedactSecretsFilter, is_transient_login_error
@@ -109,6 +111,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     update_interval_daily = entry.options.get(
         OPTION_UPDATE_INTERVAL_DAILY, DEFAULT_UPDATE_INTERVAL_DAILY
     )
+    refresh_energy_nightly = entry.options.get(
+        OPTION_REFRESH_ENERGY_NIGHTLY, DEFAULT_REFRESH_ENERGY_NIGHTLY
+    )
     country = entry.options.get(
         OPTION_COUNTRY, entry.data.get(OPTION_COUNTRY, DEFAULT_COUNTRY)
     )
@@ -155,7 +160,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     recovery.record_setup_success()
     hass.data[DOMAIN][entry.entry_id]["system_coordinator"] = system_coordinator
 
-    # Daily data coordinator is fetched once by default (to get all entities), and then only once per night
+    # Daily data coordinator is fetched once by default (to get all entities), but not updated on a regular basis
     # to prevent quota errors
     daily_data_coordinator = DailyDataCoordinator(
         hass,
@@ -167,9 +172,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await daily_data_coordinator.async_refresh()
     hass.data[DOMAIN][entry.entry_id]["daily_data_coordinator"] = daily_data_coordinator
 
-    if not update_interval_daily:
-        # Without an update interval, energy data is fetched once per night, so the hourly statistics
-        # of the previous day are complete and the sensors don't stay at 0 after midnight
+    if refresh_energy_nightly and not update_interval_daily:
+        # Fetches energy data once per night, so the hourly statistics of the previous day are complete
         async def _refresh_daily_data(now: dt) -> None:
             await daily_data_coordinator.async_request_refresh()
 

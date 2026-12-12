@@ -9,14 +9,19 @@ from homeassistant import data_entry_flow
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant.common import async_fire_time_changed
+import pytest
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from myPyllant.api import MyPyllantAPI
 from myPyllant.http_client import AuthenticationFailed
 from myPyllant.tests.generate_test_data import DATA_DIR
 from myPyllant.tests.utils import load_test_data
 
-from custom_components.mypyllant.const import DOMAIN
+from custom_components.mypyllant.const import (
+    DOMAIN,
+    OPTION_REFRESH_ENERGY_NIGHTLY,
+    OPTION_UPDATE_INTERVAL_DAILY,
+)
 from custom_components.mypyllant import async_setup_entry
 from custom_components.mypyllant.config_flow import DATA_SCHEMA
 from tests.utils import get_config_entry, test_user_input
@@ -100,14 +105,26 @@ async def test_async_setup_network_error_retries(hass: HomeAssistant):
     assert config_entry.state is ConfigEntryState.SETUP_RETRY
 
 
+@pytest.mark.parametrize(
+    "options,refreshed",
+    [
+        ({}, False),
+        ({OPTION_REFRESH_ENERGY_NIGHTLY: True}, True),
+        ({OPTION_REFRESH_ENERGY_NIGHTLY: False}, False),
+    ],
+)
 async def test_daily_data_refreshed_at_night(
     hass,
     mypyllant_aioresponses,
     mocked_api: MyPyllantAPI,
+    options,
+    refreshed,
 ):
     test_data = load_test_data(DATA_DIR / "heatpump_heat_curve")
     with mypyllant_aioresponses(test_data) as _:
-        config_entry = get_config_entry()
+        config_entry = MockConfigEntry(
+            domain=DOMAIN, data=test_user_input, options=options
+        )
         config_entry.add_to_hass(hass)
         await hass.config_entries.async_setup(config_entry.entry_id)
         await hass.async_block_till_done()
@@ -125,7 +142,32 @@ async def test_daily_data_refreshed_at_night(
                 ),
             )
             await hass.async_block_till_done()
-        refresh.assert_awaited_once()
+        assert refresh.await_count == (1 if refreshed else 0)
 
         await hass.config_entries.async_unload(config_entry.entry_id)
     await mocked_api.aiohttp_session.close()
+
+
+async def test_options_energy_refresh_conflict(hass):
+    config_entry = get_config_entry()
+    config_entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(config_entry.entry_id)
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        user_input={
+            OPTION_UPDATE_INTERVAL_DAILY: 7200,
+            OPTION_REFRESH_ENERGY_NIGHTLY: True,
+        },
+    )
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["errors"] == {"base": "energy_refresh_conflict"}
+
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        user_input={OPTION_REFRESH_ENERGY_NIGHTLY: True},
+    )
+    assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+    assert config_entry.options[OPTION_REFRESH_ENERGY_NIGHTLY] is True
+    assert OPTION_UPDATE_INTERVAL_DAILY not in config_entry.options

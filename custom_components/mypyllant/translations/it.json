@@ -41,6 +41,7 @@
         "data": {
           "update_interval": "Secondi tra le scansioni (valori più bassi riducono il rischio di 'quota exceeded' e ban temporanei)",
           "update_interval_daily": "Secondi tra gli aggiornamenti dei dati energetici (valori più bassi rischiano errori 'quota exceeded' e ban temporanei)",
+          "refresh_energy_nightly": "Aggiorna i dati energetici una volta per notte alle 00:30 (solo senza secondi tra gli aggiornamenti dei dati energetici)",
           "refresh_delay": "Ritardo prima dell'aggiornamento dei dati",
           "quick_veto_duration": "Durata di default in ore per Quick veto",
           "holiday_duration": "Durata di default in giorni per le vacanze",
@@ -57,6 +58,9 @@
           "fetch_eebus": "Recupera i dati EEBUS"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Imposta i secondi tra gli aggiornamenti dei dati energetici oppure l'aggiornamento notturno, non entrambi"
     }
   }
 }

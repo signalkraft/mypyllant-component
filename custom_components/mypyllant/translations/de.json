@@ -47,6 +47,7 @@
         "data": {
           "update_interval": "Intervall zwischen Updates in Sekunden (niedrige Werte führen zu 'Quota Exceeded' Fehlern)",
           "update_interval_daily": "Intervall zwischen Energiedaten Updates in Sekunden (niedrige Werte führen zu 'Quota Exceeded' Fehlern)",
+          "refresh_energy_nightly": "Energiedaten einmal pro Nacht um 00:30 aktualisieren (nur ohne Intervall zwischen Energiedaten Updates)",
           "refresh_delay": "Verzögerung bevor Daten nach einer Änderung aktualisiert werden",
           "quick_veto_duration": "Standard Dauer in Stunden für Quick Veto",
           "holiday_duration": "Standard Dauer in Tagen für Abwesenheitsmodus",
@@ -62,6 +63,9 @@
           "fetch_eebus": "EEBUS-Daten abrufen"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Entweder ein Intervall zwischen Energiedaten Updates oder die nächtliche Aktualisierung setzen, nicht beides"
     }
   },
   "exceptions": {

@@ -33,6 +33,7 @@ from .utils import is_transient_login_error
 
 from .const import (
     DEFAULT_REFRESH_DELAY,
+    DEFAULT_REFRESH_ENERGY_NIGHTLY,
     DEFAULT_TIME_PROGRAM_OVERWRITE,
     DEFAULT_UPDATE_INTERVAL,
     DOMAIN,
@@ -40,6 +41,7 @@ from .const import (
     OPTION_COUNTRY,
     OPTION_DEFAULT_QUICK_VETO_DURATION,
     OPTION_REFRESH_DELAY,
+    OPTION_REFRESH_ENERGY_NIGHTLY,
     OPTION_TIME_PROGRAM_OVERWRITE,
     OPTION_UPDATE_INTERVAL,
     OPTION_DEFAULT_HOLIDAY_DURATION,
@@ -121,6 +123,10 @@ OPTIONS_SCHEMA = vol.Schema(
             OPTION_UPDATE_INTERVAL_DAILY,
         ): positive_int,
         vol.Required(
+            OPTION_REFRESH_ENERGY_NIGHTLY,
+            default=DEFAULT_REFRESH_ENERGY_NIGHTLY,
+        ): bool,
+        vol.Required(
             OPTION_REFRESH_DELAY,
             default=DEFAULT_REFRESH_DELAY,
         ): positive_int,
@@ -195,14 +201,21 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Manage the options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            if user_input.get(OPTION_UPDATE_INTERVAL_DAILY) and user_input.get(
+                OPTION_REFRESH_ENERGY_NIGHTLY
+            ):
+                errors["base"] = "energy_refresh_conflict"
+            else:
+                return self.async_create_entry(data=user_input)
 
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(
-                OPTIONS_SCHEMA, self.config_entry.options
+                OPTIONS_SCHEMA, user_input or self.config_entry.options
             ),
+            errors=errors,
         )
 
 

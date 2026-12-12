@@ -172,6 +172,15 @@ After setting up the integration, you can configure it further in Settings :mate
     
     :material-cog: Default is off.
 
+### Refresh energy data once per night
+
+:   Fetches energy data once per night at 00:30, so the hourly statistics of the previous day are complete. Can't be
+    combined with seconds between energy data updates. Energy data is also fetched once whenever the integration loads.
+
+    Leave this off if you already refresh energy data with an automation, otherwise the data is fetched twice.
+
+    :material-cog: Default is off.
+
 ### Delay in seconds before refreshing data after updates
 
 :   How long to wait between making a request (i.e. setting target temperature) and refreshing data.

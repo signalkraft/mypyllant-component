@@ -41,6 +41,7 @@
         "data": {
           "update_interval": "Sekundy medzi kontrolami (pri nižších hodnotách hrozí riziko prekročenia kvóty a dočasné zákazy)",
           "update_interval_daily": "Sekundy medzi aktualizáciami energetických údajov (pri nižších hodnotách hrozí riziko prekročenia kvóty a dočasné zákazy)",
+          "refresh_energy_nightly": "Obnoviť energetické údaje raz za noc o 00:30 (iba bez sekúnd medzi aktualizáciami energetických údajov)",
           "refresh_delay": "Oneskorenie pred obnovením údajov po aktualizáciách",
           "quick_veto_duration": "Predvolené trvanie v hodinách pre rýchle veto",
           "holiday_duration": "Predvolená doba trvania dovolenky v dňoch",
@@ -56,6 +57,9 @@
           "fetch_eebus": "Načítať údaje z EEBUS"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Nastavte buď sekundy medzi aktualizáciami energetických údajov, alebo nočné obnovenie, nie oboje"
     }
   }
 }

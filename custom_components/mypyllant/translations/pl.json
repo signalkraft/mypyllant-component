@@ -41,6 +41,7 @@
         "data": {
           "update_interval": "Sekundy między skanowaniami (niższe wartości grożą błędami 'przekroczenia limitu' i tymczasowymi banami)",
           "update_interval_daily": "Sekundy między aktualizacjami danych energetycznych (niższe wartości ryzykują błędy 'przekroczono limit' i tymczasowe bany)",
+          "refresh_energy_nightly": "Odświeżaj dane energetyczne raz na noc o 00:30 (tylko bez sekund między aktualizacjami danych energetycznych)",
           "refresh_delay": "Opóźnienie przed odświeżeniem danych po aktualizacji",
           "quick_veto_duration": "Domyślny czas trwania szybkiego weta w godzinach",
           "holiday_duration": "Domyślny czas trwania wakacji w dniach",
@@ -56,6 +57,9 @@
           "fetch_eebus": "Pobierz informacje o EEBus"
         }
       }
+    },
+    "error": {
+      "energy_refresh_conflict": "Ustaw albo sekundy między aktualizacjami danych energetycznych, albo nocne odświeżanie, nie oba"
     }
   }
 }
