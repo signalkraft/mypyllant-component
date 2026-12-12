@@ -1,4 +1,6 @@
 import inspect
+import logging
+import os
 from datetime import timedelta
 from unittest import mock
 from unittest.mock import Mock
@@ -89,6 +91,46 @@ def asyncio_sleep_mock():
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Enable custom integrations in all tests."""
     yield
+
+
+class _HADeprecationHandler(logging.Handler):
+    """Collects HA deprecation reports that point at this integration."""
+
+    def __init__(self) -> None:
+        super().__init__(logging.WARNING)
+        self.messages: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        message = record.getMessage()
+        if message.startswith(f"Detected that custom integration '{DOMAIN}' ") or (
+            message.startswith("The deprecated ") and f" from {DOMAIN}." in message
+        ):
+            self.messages.append(message)
+
+
+@pytest.fixture(autouse=True)
+def fail_on_ha_deprecations():
+    """
+    Fail tests when HA logs a deprecation for this integration.
+
+    HA only logs these (helpers.frame / helpers.deprecation) instead of raising.
+    Enabled with FAIL_ON_HA_DEPRECATIONS=1, used by the scheduled tests
+    against the latest HA releases.
+    """
+    if os.environ.get("FAIL_ON_HA_DEPRECATIONS") != "1":
+        yield
+        return
+    handler = _HADeprecationHandler()
+    logging.getLogger().addHandler(handler)
+    try:
+        yield
+    finally:
+        logging.getLogger().removeHandler(handler)
+    if handler.messages:
+        pytest.fail(
+            "Home Assistant deprecations:\n" + "\n".join(handler.messages),
+            pytrace=False,
+        )
 
 
 class SystemFactory(DataclassFactory):
