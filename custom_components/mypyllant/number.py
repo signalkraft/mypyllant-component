@@ -50,6 +50,9 @@ async def async_setup_entry(
             sensors.append(
                 lambda: ZoneQuickVetoDurationNumber(index, zone_index, coordinator)
             )
+            sensors.append(
+                lambda: ZoneSetBackTemperature(index, zone_index, coordinator)
+            )
         for circuit_index, circuit in enumerate(system.circuits):
             sensors.append(
                 lambda: CircuitHeatingCurve(index, circuit_index, coordinator)
@@ -218,6 +221,37 @@ class ZoneQuickVetoDurationNumber(ZoneCoordinatorEntity, NumberEntity):
     @property
     def available(self) -> bool:
         return self.zone.quick_veto_ongoing
+
+
+class ZoneSetBackTemperature(ZoneCoordinatorEntity, NumberEntity):
+    """
+    Temperature a zone is lowered to outside of the time program windows
+    (and in away mode). Called "set back" / "reduced" temperature on the
+    Vaillant controller.
+    """
+
+    _attr_native_min_value = 5.0
+    _attr_native_max_value = 30.0
+    _attr_native_step = 0.5
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_icon = "mdi:thermometer-low"
+
+    @property
+    def name(self):
+        return f"{self.name_prefix} Set Back Temperature"
+
+    @property
+    def native_value(self):
+        return self.zone.heating.set_back_temperature
+
+    @ensure_token_refresh
+    async def async_set_native_value(self, value: float) -> None:
+        await self.coordinator.api.set_set_back_temperature(self.zone, value)
+        await self.coordinator.async_request_refresh_delayed()
+
+    @property
+    def unique_id(self) -> str:
+        return f"{DOMAIN}_{self.id_infix}_set_back_temperature"
 
 
 class CircuitHeatingCurve(CircuitEntity, NumberEntity):

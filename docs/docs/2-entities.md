@@ -34,6 +34,7 @@ or the naming of your heating zones (in this case "Zone 1"):
 | Home Holiday Duration Remaining                                               | d      |              | 0                         |
 | Home Manual Cooling Duration                                                  | d      |              | 0                         |
 | Home Zone 1 (Circuit 0) Quick Veto Duration                                   | h      |              | 2                         |
+| Home Zone 1 (Circuit 0) Set Back Temperature                                  | °C     |              | 15.0                      |
 | Home Circuit 0 Heating Curve                                                  |        |              | 1.2733452                 |
 | Home Circuit 0 Heat Demand Limited by Outside Temperature                     | °C     |              | 18.0                      |
 | Home Circuit 0 Min Flow Temperature Setpoint                                  | °C     |              | 32.0                      |
