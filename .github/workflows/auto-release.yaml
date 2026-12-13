@@ -1,0 +1,63 @@
+name: Auto release
+
+# Releases the newest CHANGELOG.md version once CI passed on main and that version has no tag yet:
+# creates the tag, then starts release.yaml on it (tags pushed with GITHUB_TOKEN start no workflows,
+# a workflow_dispatch does).
+
+on:
+    workflow_run:
+        workflows: ["Build & Test"]
+        types: [completed]
+        branches: [main]
+
+permissions:
+    contents: write
+    actions: write
+
+concurrency:
+    group: auto-release
+    cancel-in-progress: false
+
+jobs:
+    release:
+        if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+        runs-on: ubuntu-latest
+        env:
+            GH_TOKEN: ${{ github.token }}
+            SHA: ${{ github.event.workflow_run.head_sha }}
+        steps:
+            -   uses: actions/checkout@v6
+                with:
+                    ref: ${{ github.event.workflow_run.head_sha }}
+                    fetch-depth: 0
+
+            -   name: Find unreleased version
+                id: version
+                run: |
+                    version="$(scripts/changelog version)"
+                    if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
+                        echo "$version is already tagged, nothing to release"
+                        exit 0
+                    fi
+                    latest="$(git tag -l 'v*' --sort=-v:refname | head -1)"
+                    if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" "$version" | sort -V | tail -1)" != "$version" ]; then
+                        echo "::error::CHANGELOG.md version $version is not newer than $latest"
+                        exit 1
+                    fi
+                    if [ "$(git rev-parse origin/main)" != "$SHA" ] && ! git merge-base --is-ancestor "$SHA" origin/main; then
+                        echo "::error::$SHA is not on main"
+                        exit 1
+                    fi
+                    scripts/check-version "$version"
+                    scripts/changelog notes "$version" >/dev/null
+                    echo "version=$version" >> "$GITHUB_OUTPUT"
+
+            -   name: Tag and start release
+                if: steps.version.outputs.version
+                env:
+                    VERSION: ${{ steps.version.outputs.version }}
+                run: |
+                    git tag "$VERSION" "$SHA"
+                    git push origin "$VERSION"
+                    gh workflow run release.yaml --ref "$VERSION"
+                    echo "Tagged $SHA as $VERSION, started release.yaml" >> "$GITHUB_STEP_SUMMARY"

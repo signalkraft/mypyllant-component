@@ -5,6 +5,9 @@ set -e
 version="$(jq -r .version custom_components/mypyllant/manifest.json)"
 
 "$(dirname "$0")/check-version" "$version"
+"$(dirname "$0")/changelog" notes "$version" >/dev/null
+
+# Normally not needed: auto-release.yaml tags the newest CHANGELOG.md version once CI passed on main.
 
 git tag "$version"
 git push origin "$version"

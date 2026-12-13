@@ -1,0 +1,13 @@
+# Changelog
+
+Newest release first. A new `## vX.Y.Z` section at the top is released automatically once CI passes on main
+(see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
+Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
+
+## v0.9.24
+
+Bugfix release for missing energy data after v0.9.23.
+
+* The nightly energy data refresh at 00:30 is now an option ("Refresh energy data once per night"), off by default. In v0.9.23 it ran in addition to the documented refresh automations and could use up the myVAILLANT energy quota (#543), thanks @slauxtermann-de, @Patoche68190 and @Teldor1 for reporting
+* The option can't be combined with seconds between energy data updates. If you rely on the nightly refresh, enable it in the integration options or keep your refresh automation
+* Energy sensors return on their own once a quota block ends, no restart needed

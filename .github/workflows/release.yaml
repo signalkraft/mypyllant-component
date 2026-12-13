@@ -1,17 +1,33 @@
 name: Release
 
+# Runs on tag pushes and when auto-release.yaml dispatches it on a tag it created.
 on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
     - name: Check version
       run: scripts/check-version "${{ github.ref_name }}"
+    - name: Release notes from CHANGELOG.md
+      run: |
+        scripts/changelog notes "${{ github.ref_name }}" > release-notes.md
+        previous="$(git describe --tags --abbrev=0 "${{ github.ref_name }}^" 2>/dev/null || true)"
+        if [ -n "$previous" ]; then
+          printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "${{ github.ref_name }}" >> release-notes.md
+        fi
+        cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
     - name: Archive Release
       uses: thedoctor0/zip-release@0.7.5
       with:
@@ -21,6 +37,6 @@ jobs:
     - name: Release
       uses: softprops/action-gh-release@v2
       with:
-        draft: true
-        generate_release_notes: true
+        tag_name: ${{ github.ref_name }}
+        body_path: release-notes.md
         files: custom_components/mypyllant/mypyllant-component.zip
