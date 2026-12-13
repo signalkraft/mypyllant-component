@@ -16,7 +16,7 @@ dev = [
 
 test = [
     "aioresponses~=0.7.9",
-    "croniter~=6.2.2",
+    "croniter~=7.0.0",
     "polyfactory~=3.5.0",
     "PyYAML~=6.0.1",
     # Need specific versions
