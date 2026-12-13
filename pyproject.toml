@@ -17,7 +17,7 @@ dev = [
 test = [
     "aioresponses~=0.7.8",
     "croniter~=6.2.2",
-    "polyfactory~=3.3.0",
+    "polyfactory~=3.5.0",
     "PyYAML~=6.0.1",
     # Need specific versions
     "pytest-homeassistant==2026.12.0",
