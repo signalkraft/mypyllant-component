@@ -15,7 +15,7 @@ dev = [
 ]
 
 test = [
-    "aioresponses~=0.7.8",
+    "aioresponses~=0.7.9",
     "croniter~=6.2.2",
     "polyfactory~=3.3.0",
     "PyYAML~=6.0.1",
