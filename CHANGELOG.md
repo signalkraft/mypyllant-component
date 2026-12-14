@@ -4,6 +4,14 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.26b1
+
+Pre-release with raw device data from Vaillant's EU Data Act portal.
+
+* New service `mypyllant.data_act_export` downloads the previous day's raw data from the [EU Data Act portal](https://www.eu-data-act.vaillant-group.com) into `<config>/mypyllant/`, including the 5-minute return temperature, modulation and burner/compressor values the myVAILLANT API doesn't provide (#538), thanks @samuele87 for finding the data
+* Experimental and EU only: the portal isn't an official API and may change
+* Requires myPyllant 0.9.23b1
+
 ## v0.9.25
 
 Maintenance release with myPyllant 0.9.22.

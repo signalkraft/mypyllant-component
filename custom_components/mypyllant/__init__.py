@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 from datetime import datetime as dt, timedelta
 
 try:
@@ -15,11 +17,16 @@ from homeassistant.core import (
     ServiceCall,
     ServiceResponse,
 )
-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.exceptions import (
+    ConfigEntryAuthFailed,
+    ConfigEntryNotReady,
+    HomeAssistantError,
+)
 from homeassistant.helpers import selector
 from homeassistant.helpers.event import async_track_time_change
 
 from myPyllant import export, report
+from myPyllant.data_act import DataActNotAvailable
 
 from .recovery import SetupRecovery
 
@@ -42,6 +49,8 @@ from .const import (
     SERVICE_GENERATE_TEST_DATA,
     SERVICE_EXPORT,
     SERVICE_REPORT,
+    SERVICE_DATA_ACT_EXPORT,
+    DATA_ACT_EXPORT_DIR,
     OPTION_UPDATE_INTERVAL_DAILY,
     DEFAULT_UPDATE_INTERVAL_DAILY,
     OPTION_REFRESH_ENERGY_NIGHTLY,
@@ -226,6 +235,37 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             )
         }
 
+    async def handle_data_act_export(call: ServiceCall) -> ServiceResponse:
+        """Downloads the previous day's raw data from the EU Data Act portal into <config>/mypyllant/"""
+        api = MyPyllantAPI(username, password, brand, country)
+        try:
+            data_act_export = await api.get_data_act_export()
+        except (DataActNotAvailable, AuthenticationFailed) as e:
+            raise HomeAssistantError(f"EU Data Act export failed: {e}") from e
+        finally:
+            await api.aiohttp_session.close()
+
+        file_path = Path(
+            hass.config.path(DATA_ACT_EXPORT_DIR, data_act_export.file_name)
+        )
+
+        def _write() -> None:
+            file_path.parent.mkdir(exist_ok=True)
+            with file_path.open("w") as fh:
+                json.dump(data_act_export.to_dict(), fh)
+
+        await hass.async_add_executor_job(_write)
+        response: dict = {
+            "file": str(file_path),
+            "system_ids": data_act_export.system_ids,
+            "start": data_act_export.start,
+            "end": data_act_export.end,
+            "topics": data_act_export.topics,
+        }
+        if call.data.get("include_records", False):
+            response["records"] = data_act_export.to_dict()["records"]
+        return response
+
     hass.services.async_register(
         DOMAIN,
         SERVICE_EXPORT,
@@ -258,6 +298,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         schema=vol.Schema(
             {
                 vol.Required("year", default=dt.now().year): vol.Coerce(int),
+            }
+        ),
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_DATA_ACT_EXPORT,
+        handle_data_act_export,
+        schema=vol.Schema(
+            {
+                vol.Optional("include_records", default=False): bool,
             }
         ),
         supports_response=SupportsResponse.ONLY,

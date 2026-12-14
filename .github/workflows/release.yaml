@@ -38,5 +38,7 @@ jobs:
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ github.ref_name }}
+        # Tags like v1.2.3b1 or v1.2.3rc1 become pre-releases (HACS only offers them with beta versions enabled)
+        prerelease: ${{ contains(github.ref_name, 'a') || contains(github.ref_name, 'b') || contains(github.ref_name, 'rc') }}
         body_path: release-notes.md
         files: custom_components/mypyllant/mypyllant-component.zip

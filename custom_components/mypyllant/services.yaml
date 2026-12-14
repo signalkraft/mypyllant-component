@@ -412,3 +412,14 @@ report:
         number:
           step: 1
           mode: box
+
+data_act_export:
+  name: Export EU Data Act Data
+  description: Downloads the previous day's raw device data from Vaillant's EU Data Act portal into the mypyllant folder of your configuration (experimental, EU only)
+  fields:
+    include_records:
+      name: Include Records
+      description: Also return all records in the response, which can be several MB (default off)
+      example: False
+      selector:
+        boolean:

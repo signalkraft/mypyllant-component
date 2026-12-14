@@ -16,7 +16,7 @@
     "myPyllant"
   ],
   "requirements": [
-    "myPyllant==0.9.22"
+    "myPyllant==0.9.23b1"
   ],
-  "version": "v0.9.25"
+  "version": "v0.9.26b1"
 }

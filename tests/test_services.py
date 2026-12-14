@@ -1,5 +1,8 @@
+import datetime
 import json
 from dataclasses import asdict
+from pathlib import Path
+from unittest import mock
 
 import pytest
 from homeassistant.helpers.condition import CONDITIONS, CONDITION_PLATFORM_SUBSCRIPTIONS
@@ -17,9 +20,12 @@ from custom_components.mypyllant.climate import AmbisenseClimate
 from custom_components.mypyllant.const import (
     SERVICE_GENERATE_TEST_DATA,
     SERVICE_EXPORT,
+    SERVICE_DATA_ACT_EXPORT,
     DOMAIN,
 )
+from homeassistant.exceptions import HomeAssistantError
 from myPyllant.api import MyPyllantAPI
+from myPyllant.data_act import DataActExport, DataActNotAvailable, DataActRecord
 from myPyllant.models import RoomTimeProgram
 from myPyllant.tests.generate_test_data import DATA_DIR
 from myPyllant.tests.utils import list_test_data, load_test_data
@@ -103,6 +109,94 @@ async def test_service_export(
         str,
     )
 
+    await mocked_api.aiohttp_session.close()
+
+
+def _data_act_export() -> DataActExport:
+    return DataActExport(
+        system_ids=["system"],
+        records=[
+            DataActRecord(
+                topic="ebus.responses.interpreted",
+                timestamp=datetime.datetime(2026, 12, 13, 0, 3, tzinfo=datetime.UTC),
+                message_value={"dataPoint": [{"name": "returnTemperature"}]},
+            )
+        ],
+    )
+
+
+@pytest.mark.parametrize("test_data", list_test_data(only_with_systems=True)[:1])
+@pytest.mark.parametrize("include_records", [False, True])
+async def test_service_data_act_export(
+    hass,
+    mypyllant_aioresponses,
+    mocked_api: MyPyllantAPI,
+    system_coordinator_mock,
+    test_data,
+    tmp_path,
+    include_records,
+):
+    hass = setup_hass_for_service_test(hass)
+    hass.config.config_dir = str(tmp_path)
+
+    with (
+        mypyllant_aioresponses(test_data),
+        mock.patch(
+            "myPyllant.api.MyPyllantAPI.get_data_act_export",
+            return_value=_data_act_export(),
+        ),
+    ):
+        config_entry = get_config_entry()
+        config_entry.add_to_hass(hass)
+        await hass.config_entries.async_setup(config_entry.entry_id)
+        await hass.async_block_till_done()
+        result = await hass.services.async_call(
+            DOMAIN,
+            SERVICE_DATA_ACT_EXPORT,
+            {"include_records": include_records},
+            blocking=True,
+            return_response=True,
+        )
+    file_path = Path(tmp_path, "mypyllant", "euda-data-2026-12-13.json")
+    assert result["file"] == str(file_path)
+    assert result["topics"] == {"ebus.responses.interpreted": 1}
+    assert ("records" in result) == include_records
+    data = json.loads(file_path.read_text())
+    assert data["system_ids"] == ["system"]
+    assert data["records"][0]["message_value"]["dataPoint"][0]["name"] == (
+        "returnTemperature"
+    )
+    await mocked_api.aiohttp_session.close()
+
+
+@pytest.mark.parametrize("test_data", list_test_data(only_with_systems=True)[:1])
+async def test_service_data_act_export_not_available(
+    hass,
+    mypyllant_aioresponses,
+    mocked_api: MyPyllantAPI,
+    system_coordinator_mock,
+    test_data,
+):
+    hass = setup_hass_for_service_test(hass)
+
+    with (
+        mypyllant_aioresponses(test_data),
+        mock.patch(
+            "myPyllant.api.MyPyllantAPI.get_data_act_export",
+            side_effect=DataActNotAvailable("not available"),
+        ),
+    ):
+        config_entry = get_config_entry()
+        config_entry.add_to_hass(hass)
+        await hass.config_entries.async_setup(config_entry.entry_id)
+        await hass.async_block_till_done()
+        with pytest.raises(HomeAssistantError):
+            await hass.services.async_call(
+                DOMAIN,
+                SERVICE_DATA_ACT_EXPORT,
+                blocking=True,
+                return_response=True,
+            )
     await mocked_api.aiohttp_session.close()
 
 
