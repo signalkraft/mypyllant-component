@@ -1,7 +1,6 @@
 ---
 description: Python & CLI library
-hide:
-  - navigation
+weight: 50
 ---
 
 # CLI & Python Library
@@ -138,7 +137,7 @@ if __name__ == "__main__":
 
 ```
 
-Want to contribute more features? Checkout out the [contribution section](3-contributing.md#contributing-to-the-underlying-mypyllant-library).
+Want to contribute more features? Checkout out the [contribution section](contributing/index.md#contributing-to-the-underlying-mypyllant-library).
 
 ## API Documentation
 

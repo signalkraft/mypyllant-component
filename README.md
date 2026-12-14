@@ -39,14 +39,24 @@ from Saunier Duval & Bulex).
 * Supports climate & hot water controls, as well as sensor information
 * Control operating modes, target temperature, and presets such as holiday more or quick veto
 * Set the schedule for climate zones, water heaters, and circulation pumps
-  with [a custom service](https://signalkraft.com/mypyllant-component/2-services/#setting-a-time-program)
+  with [a custom service](https://signalkraft.com/mypyllant-component/services/#setting-a-time-program)
 * Track sensor information of devices, such as temperature, humidity, operating mode, energy usage, or energy efficiency
 * See diagnostic information, such as the current heating curve, flow temperature, firmware versions, or water pressure
 * Custom services to set holiday mode or quick veto temperature overrides, and their duration
+* Experimental: lifetime energy meters, compressor runtime & starts, compressor frequency and other eBUS values from
+  [Vaillant's EU Data Act portal](https://signalkraft.com/mypyllant-component/entities/data-act/) (EU only, previous day)
 
 ## Installation
 
-### HACS
+### Marketplace (Home Assistant 2026.11+)
+
+1. [Open myVAILLANT in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=signalkraft&repository=mypyllant-component&category=integration), or go to Settings > Marketplace and search for myVAILLANT
+2. Install it
+3. Restart Home Assistant
+4. [Add myVaillant integration](https://my.home-assistant.io/redirect/config_flow_start/?domain=mypyllant)
+5. Sign in with the email & password you used in the myVAILLANT app (or MiGo app for Saunier Duval)
+
+### HACS (Home Assistant before 2026.11)
 
 1. [Install HACS](https://hacs.xyz/docs/use/)
 2. Search for the myVAILLANT integration in HACS and install it
@@ -61,7 +71,7 @@ from Saunier Duval & Bulex).
    be `config/custom_components/mypyllant`
 3. Restart Home Assistant
 4. [Add myVaillant integration](https://my.home-assistant.io/redirect/config_flow_start/?domain=mypyllant), or go to
-   Settings > Integrations and add myVAILLANT
+   Settings > Devices & services > Add Integration and add myVAILLANT
 5. Sign in with the email & password you used in the myVAILLANT app (or MiGo app for Saunier Duval & Bulex)
 
 ## Options
@@ -221,7 +231,7 @@ interactive UI.
 
 ## Contributing
 
-See [the docs on contributing](https://signalkraft.com/mypyllant-component/3-contributing/).
+See [the docs on contributing](https://signalkraft.com/mypyllant-component/contributing/).
 
 ### Debugging
 
@@ -238,4 +248,4 @@ logger:
 
 ### Contributing to the underlying mypyllant library
 
-See [this section on the contributing docs](https://signalkraft.com/mypyllant-component/3-contributing/#contributing-to-the-underlying-mypyllant-library).
+See [this section on the contributing docs](https://signalkraft.com/mypyllant-component/contributing/#contributing-to-the-underlying-mypyllant-library).

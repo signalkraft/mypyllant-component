@@ -1,8 +1,8 @@
-# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+# yaml-language-server: $schema=https://jaywhj.github.io/mkdocs-materialx/schema.json
 site_name: myPyllant Library & Home Assistant Component
 site_url: https://signalkraft.com/mypyllant-component/
 theme:
-  name: material
+  name: materialx
   language: en
   logo: assets/logo-white.png
   palette:
@@ -10,20 +10,47 @@ theme:
   features:
     - content.code.annotate
     - content.tabs.link
+    - navigation.footer
     - navigation.tabs
     - navigation.tabs.sticky
+    - toc.integrate
     - search.suggest
     - search.highlight
     - search.share
+hooks:
+  - hooks/toc.py
 plugins:
   - mkdocstrings
   - social
   - search
   - glightbox
+  - mkdocs-nav-weight:
+      section_renamed: true
+  - redirects:
+      redirect_maps:
+        1-automations.md: automations.md
+        2-entities.md: entities/index.md
+        2-services.md: services.md
+        3-contributing.md: contributing/index.md
+        3-library.md: library.md
+        3-reverse-engineering.md: contributing/reverse-engineering.md
 repo_url: https://github.com/signalkraft/mypyllant-component/
+copyright: Like this project? <a href="https://github.com/sponsors/signalkraft">Sponsor it on GitHub</a>
+extra:
+  generator: false
+  social:
+    - icon: material/heart
+      link: https://github.com/sponsors/signalkraft
+      name: Sponsor on GitHub
+    - icon: fontawesome/brands/github
+      link: https://github.com/signalkraft/mypyllant-component
+      name: mypyllant-component on GitHub
 markdown_extensions:
   - admonition
   - attr_list
+  - toc:
+      permalink: true
+      permalink_title: Link to this section
   - footnotes
   - md_in_html
   - def_list

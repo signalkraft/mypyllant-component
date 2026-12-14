@@ -1,7 +1,7 @@
 ---
 description: Contribution guide with setup & test instructions
-hide:
-  - navigation
+title: Contributing
+weight: 40
 ---
 
 # Contributing
@@ -31,8 +31,8 @@ Because the myVAILLANT API isn't documented, you can help the development of thi
 
 === "Home Assistant Service"
 
-    Go to Developer Tools :material-arrow-right: Services and select `mypyllant.generate_test_data`.
-    Then call the service and copy the resulting output.
+    Go to [Developer tools :material-arrow-right: Actions](https://my.home-assistant.io/redirect/tools_perform_action/?service=mypyllant.generate_test_data)
+    and select `mypyllant.generate_test_data`. Then perform the action and copy the resulting output.
 
     [![Open your Home Assistant instance and show your service developer tools with a specific service selected.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=mypyllant.generate_test_data)
 
@@ -103,13 +103,32 @@ The integration should be configured and show entities on the default dashboard.
 
 In the component repository, run:
 
+The documentation is built with [ProperDocs](https://github.com/properdocs/properdocs) and the
+[MaterialX](https://github.com/jaywhj/mkdocs-materialx) theme:
+
 ```shell
-docker build -t mkdocs -f docs/Dockerfile .
-docker run -v $(pwd)/docs:/docs -ti mkdocs build
+docker build -t mypyllant-docs -f docs/Dockerfile .
+docker run --rm --user $(id -u):$(id -g) -v $(pwd)/docs:/docs -p 8000:8000 mypyllant-docs serve -a 0.0.0.0:8000
 ```
 
+Then open [http://127.0.0.1:8000/mypyllant-component/](http://127.0.0.1:8000/mypyllant-component/).
 
-![Default Dashboard Screenshot](assets/default-dashboard.png)
+#### Updating the Dashboard Screenshot
+
+The screenshot below is generated from myPyllant's anonymized test data, no credentials needed. Regenerate it when
+entities change or after major Home Assistant updates:
+
+```shell
+uv run --no-sync python scripts/update_dashboard_screenshot.py
+```
+
+It starts the `homeassistant-screenshot` service from `docker-compose.yml` on port 8124, with the local component and
+library and a mocked myVAILLANT API, and saves a screenshot of the auto-generated dashboard with headless Chromium
+to `docs/docs/assets/default-dashboard.png`. Pass `--keep` to look around in the mocked instance afterwards
+(user `test`, password `test`).
+
+
+![Default Dashboard Screenshot](../assets/default-dashboard.png)
 
 ## Contributing to the underlying myPyllant library
 
@@ -151,11 +170,18 @@ into [src/myPyllant/const.py](https://github.com/signalkraft/myPyllant/blob/main
         show_source: true
         heading_level: 0
 
+After a myPyllant release with new brands or countries, regenerate the list on the [Getting Started](../index.md#supported-brands-countries)
+page (new countries also need their ISO code in `COUNTRY_CODES` for the flag):
+
+```shell
+uv run python tests/print_brands.py --write
+```
+
 ### Adding new API endpoints
 
 If your myVAILLANT app has more features than this integration, chances are you have a more complex system then me.
 You can reverse engineer the API endpoints and open an issue with the requests + responses.
-See [Reverse Engineering](3-reverse-engineering.md) for a tutorial.
+See [Reverse Engineering](reverse-engineering.md) for a tutorial.
 
 ### Running commands on your Home Assistant installation in Docker
 

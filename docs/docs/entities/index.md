@@ -1,10 +1,13 @@
 ---
-description: Available entities and extra attributes in mypyllant-component
-hide:
-  - navigation
+description: Available entities, extra attributes and data sources in mypyllant-component
+title: Entities & Data Sources
+weight: 20
 ---
 
-# Entities
+# Entities & Data Sources
+
+Entities get their data from the myVAILLANT API. Additional sensors and statistics can come from
+[Vaillant's EU Data Act portal](data-act.md) (EU only, previous day).
 
 You can expect these entities, although names will vary based on your home name (here "Home"),
 installed devices (in this example "aroTHERM plus" and "Hydraulic Station"),
@@ -353,12 +356,12 @@ Home Assistant's long-term statistics. This is what powers correct per-hour attr
 actually happened, not the time it was retrieved.
 
 These statistics appear under external IDs of the form
-`mypyllant:mypyllant_<system>_<device>_<operation>_<index>` (Developer Tools → Statistics), one
+`mypyllant:mypyllant_<system>_<device>_<operation>_<index>` ([Developer tools → Statistics](https://my.home-assistant.io/redirect/tools_statistics/?search=mypyllant)), one
 per energy sensor (e.g. *Consumed Electrical Energy Domestic Hot Water (hourly)*, *... Heating (hourly)*).
 
 !!! tip
 
-    In the Energy Dashboard, pick the statistic ending in **(hourly)**. The statistic without
+    In the [Energy Dashboard settings](https://my.home-assistant.io/redirect/config_energy/), pick the statistic ending in **(hourly)**. The statistic without
     suffix is recorded by Home Assistant from the sensor itself. It only sees new values when the
     energy data is refreshed, so it can miss consumption and attribute it to the wrong hour.
 
@@ -503,7 +506,7 @@ The long-term statistics can be displayed as hourly bar charts using the
 
 Because the statistics are external, each energy series must use `statistic: sum` with
 `period: hour` and a `delta` filter to convert the cumulative sum into per-hour consumption
-values. Find your statistic ID in **Developer Tools → Statistics** (filter by `mypyllant:`).
+values. Find your statistic ID in [**Developer tools → Statistics**](https://my.home-assistant.io/redirect/tools_statistics/?search=mypyllant) (filter by `mypyllant:`).
 
 Temperature sensors (tank, zone, outdoor) are also recorded as long-term statistics by HA's
 recorder. Using `statistic: mean` with `period: hour` on temperature series aligns them to the

@@ -1,7 +1,6 @@
 ---
 description: How to reverse engineer Android apps
-hide:
-  - navigation
+weight: 10
 ---
 
 # Reverse Engineering Android Apps
@@ -46,7 +45,7 @@ You should see all API calls in mitmproxy's web interface on [http://127.0.0.1:8
     You can try [MagiskTrustUserCertson](https://github.com/NVISOsecurity/MagiskTrustUserCertson) if you have a rooted Android device.
 
 <figure markdown>
-  ![Android Proxy Settings](assets/android-proxy.png)
+  ![Android Proxy Settings](../assets/android-proxy.png)
   <figcaption><a target="_blank" href="https://www.digitalcitizen.life/how-add-proxy-server-wireless-connection-android/">Source: digitalcitizen.life</a></figcaption>
 </figure>
 

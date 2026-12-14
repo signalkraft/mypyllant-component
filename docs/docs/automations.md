@@ -1,7 +1,6 @@
 ---
 description: Useful Home Assistant automations with mypyllant-component
-hide:
-  - navigation
+weight: 10
 ---
 
 # Automations & Cards

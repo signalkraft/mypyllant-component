@@ -3,6 +3,7 @@ description: Home Assistant services to control your myVAILLANT devices
 hide:
   - navigation
   - toc
+weight: 30
 ---
 
 # Services
@@ -32,7 +33,7 @@ There are custom services for almost every functionality of the myVAILLANT app:
 
 Additionally, there are home assistant's built in services for climate controls, water heaters, and switches.
 
-Search for "myvaillant" in Developer Tools :material-arrow-right: Services in your Home Assistant instance to get the full list plus an
+Search for "myvaillant" in [Developer tools :material-arrow-right: Actions](https://my.home-assistant.io/redirect/tools_actions/) in your Home Assistant instance to get the full list plus an
 interactive UI.
 
 ![Services Screenshot](assets/services.png)
@@ -49,7 +50,8 @@ interactive UI.
   for downloading the previous day's raw device data from Vaillant's
   [EU Data Act portal](https://www.eu-data-act.vaillant-group.com) into `<config>/mypyllant/euda-data-<date>.json`.
   It contains the 5-minute eBUS readings of your heat generator (return temperature, modulation, compressor
-  frequency, ...), which aren't available as sensors. Experimental and only available in EU countries
+  frequency, ...). With [EU Data Act sensors](entities/data-act.md) enabled, the call also updates them, so you can use it
+  in an automation for your own download schedule. Experimental and only available in EU countries
 * [mypyllant.generate_test_data](https://my.home-assistant.io/redirect/developer_call_service/?service=mypyllant.generate_test_data)
   for generating test data to contribute to the [myPyllant library](https://github.com/signalkraft/mypyllant)
 
@@ -70,7 +72,7 @@ under attributes for your zones and water heater.
 
 Times in the time program are given in minutes since midnight in UTC.
 
-You can also [use the calendar UI](2-entities.md#calendar-entities) to change time programs.
+You can also [use the calendar UI](entities/index.md#calendar-entities) to change time programs.
 
 !!! note "Disabling a time window"
 
