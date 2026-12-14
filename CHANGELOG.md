@@ -4,6 +4,13 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.25
+
+Maintenance release with myPyllant 0.9.22.
+
+* Updates myPyllant to [0.9.22](https://github.com/signalkraft/myPyllant/releases/tag/v0.9.22). Holiday and cooling dates have been sent correctly since v0.9.23 (#501), so nothing changes for you
+* Tested against Home Assistant 2026.12.2
+
 ## v0.9.24
 
 Bugfix release for missing energy data after v0.9.23.
