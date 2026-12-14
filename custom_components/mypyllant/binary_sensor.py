@@ -16,6 +16,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from myPyllant.models import System, AmbisenseDevice
 
 from . import SystemCoordinator
+from .data_act import async_setup_data_act_platform, create_data_act_binary_sensors
 from .const import DOMAIN
 from .utils import (
     EntityList,
@@ -37,6 +38,9 @@ async def async_setup_entry(
     if not coordinator.data:
         _LOGGER.warning("No system data, skipping binary sensors")
         return
+    async_setup_data_act_platform(
+        hass, config, async_add_entities, create_data_act_binary_sensors
+    )
 
     sensors: EntityList[BinarySensorEntity] = EntityList()
     for index, system in enumerate(coordinator.data):

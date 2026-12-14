@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from copy import copy
 from asyncio import CancelledError
-from datetime import timedelta, datetime as dt, timezone
+from datetime import timedelta, datetime as dt, timezone, tzinfo
 from typing import TypedDict
 
 from aiohttp import RequestInfo
@@ -15,6 +16,9 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.mypyllant.const import (
+    DEFAULT_ENERGY_SOURCE,
+    ENERGY_SOURCE_DATA_ACT,
+    OPTION_ENERGY_SOURCE,
     DOMAIN,
     OPTION_REFRESH_DELAY,
     DEFAULT_REFRESH_DELAY,
@@ -52,7 +56,8 @@ from myPyllant.http_client import (
     LoginEndpointInvalid,
     RealmInvalid,
 )
-from myPyllant.models import System, DeviceData, Home
+from myPyllant.data_act import DataActData
+from myPyllant.models import System, Device, DeviceData, Home
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -465,8 +470,55 @@ class DailyDataCoordinator(MyPyllantCoordinator):
             return entity_entry is not None and bool(entity_entry.disabled)
         return False
 
+    # Whether the last update's energy data came from the EU Data Act export instead of the API
+    uses_data_act: bool = False
+
+    def _data_act_data(self) -> DataActData | None:
+        """
+        The newest EU Data Act export, if it's selected as energy source and available
+        """
+        if (
+            self.entry.options.get(OPTION_ENERGY_SOURCE, DEFAULT_ENERGY_SOURCE)
+            != ENERGY_SOURCE_DATA_ACT
+        ):
+            return None
+        data_act_coordinator = self.hass_data.get("data_act_coordinator")
+        return data_act_coordinator.data if data_act_coordinator else None
+
+    @staticmethod
+    def _data_act_device_data(
+        device: Device, data_act: DataActData, timezone: tzinfo
+    ) -> list[DeviceData]:
+        """
+        Energy data of a device built from the hourly meter readings of the EU Data Act export
+        """
+        devices_data = []
+        for device_data in device.data:
+            energy_type = device_data.value_type or device_data.energy_type
+            buckets = data_act.energy_buckets(
+                (
+                    device.system_id,
+                    device.device_serial_number,
+                    energy_type or "",
+                    device_data.operation_mode,
+                ),
+                timezone,
+            )
+            data_act_device_data = copy(device_data)
+            data_act_device_data.device = device
+            data_act_device_data.energy_type = energy_type
+            data_act_device_data.resolution = DeviceDataBucketResolution.HOUR
+            data_act_device_data.data = buckets
+            data_act_device_data.start_date = buckets[0].start_date if buckets else None
+            data_act_device_data.end_date = buckets[-1].end_date if buckets else None
+            data_act_device_data.total_consumption = sum(b.value or 0 for b in buckets)
+            devices_data.append(data_act_device_data)
+        return devices_data
+
     async def _async_update_data(self) -> dict[str, SystemWithDeviceData]:
-        self._raise_if_quota_hit()
+        data_act = self._data_act_data()
+        if data_act is None:
+            self._raise_if_quota_hit()
         _LOGGER.debug("Starting async update data for DailyDataCoordinator")
         try:
             if (
@@ -477,7 +529,8 @@ class DailyDataCoordinator(MyPyllantCoordinator):
             if not self.hass_data["system_coordinator"].data:
                 # The account has no supported systems, nothing to fetch
                 return {}
-            await self._refresh_session()
+            if data_act is None:
+                await self._refresh_session()
             data: dict[str, SystemWithDeviceData] = {}
             for system in self.hass_data["system_coordinator"].data:
                 today = dt.now(system.timezone).replace(
@@ -506,6 +559,13 @@ class DailyDataCoordinator(MyPyllantCoordinator):
                     "devices_data": [],
                 }
                 for de_index, device in enumerate(system.devices):
+                    if data_act is not None:
+                        data[system.id]["devices_data"].append(
+                            self._data_act_device_data(
+                                device, data_act, system.timezone
+                            )
+                        )
+                        continue
                     for da_index, dd in enumerate(device.data):
                         # The API returns skipped (disabled) data without a device, which would
                         # leave its sensors without unique ID
@@ -519,8 +579,10 @@ class DailyDataCoordinator(MyPyllantCoordinator):
                     data[system.id]["devices_data"].append(
                         [da async for da in device_data]
                     )
-            # Clear quota state on successful fetch so future updates aren't blocked
-            self._clear_quota_state()
+            self.uses_data_act = data_act is not None
+            if data_act is None:
+                # Clear quota state on successful fetch so future updates aren't blocked
+                self._clear_quota_state()
             return data
         except ClientResponseError as e:
             self._set_quota_and_raise(e)

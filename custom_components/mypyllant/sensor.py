@@ -50,6 +50,7 @@ from custom_components.mypyllant.utils import (
 from myPyllant.utils import prepare_field_value_for_dict
 
 from . import DailyDataCoordinator, SystemCoordinator
+from .data_act import async_setup_data_act_platform, create_data_act_sensors
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -365,6 +366,9 @@ async def async_setup_entry(
     migrate_api_request_count_unique_id(hass, config)
     async_add_entities(await create_system_sensors(hass, config))  # type: ignore
     async_add_entities(await create_daily_data_sensors(hass, config))  # type: ignore
+    async_setup_data_act_platform(
+        hass, config, async_add_entities, create_data_act_sensors
+    )
     daily_data_coordinator = hass.data[DOMAIN][config.entry_id][
         "daily_data_coordinator"
     ]
@@ -1128,11 +1132,31 @@ class DataSensor(CoordinatorEntity, SensorEntity):
         )
 
     @property
+    def uses_data_act(self) -> bool:
+        return getattr(self.coordinator, "uses_data_act", False) is True
+
+    @property
+    def state_class(self) -> SensorStateClass:
+        # The EU Data Act export only has the previous day: its total is reported once, with a reset at the start
+        # of that day, instead of a value that rises during today
+        if self.uses_data_act:
+            return SensorStateClass.TOTAL
+        return SensorStateClass.TOTAL_INCREASING
+
+    @property
+    def last_reset(self) -> datetime | None:
+        if self.uses_data_act and self.device_data and self.device_data.data:
+            return self.device_data.data[0].start_date
+        return None
+
+    @property
     def native_value(self):
-        if self.device_data:
-            return self.today_total_consumption
-        else:
+        if not self.device_data:
             return None
+        if self.uses_data_act:
+            total = sum(b.value for b in self.device_data.data if b.value is not None)
+            return round(total, -1) if total else 0.0
+        return self.today_total_consumption
 
     @callback
     def _handle_coordinator_update(self) -> None:

@@ -60,12 +60,16 @@
           "fetch_mpc": "Echtzeit-Stromverbrauch abrufen (nicht auf jedem System unterstützt)",
           "fetch_ambisense_rooms": "Ambisense Raumthermostate abrufen",
           "fetch_energy_management": "Energiemanagement-Daten abrufen",
-          "fetch_eebus": "EEBUS-Daten abrufen"
+          "fetch_eebus": "EEBUS-Daten abrufen",
+          "fetch_data_act": "EU-Data-Act-Sensoren aktivieren (Daten vom Vortag, nur EU, experimentell)",
+          "data_act_nightly": "EU-Data-Act-Export einmal pro Nacht herunterladen (benötigt EU-Data-Act-Sensoren)",
+          "energy_source": "Quelle der Energiesensoren"
         }
       }
     },
     "error": {
-      "energy_refresh_conflict": "Entweder ein Intervall zwischen Energiedaten Updates oder die nächtliche Aktualisierung setzen, nicht beides"
+      "energy_refresh_conflict": "Entweder ein Intervall zwischen Energiedaten Updates oder die nächtliche Aktualisierung setzen, nicht beides",
+      "data_act_required": "Aktiviere die EU-Data-Act-Sensoren, um sie nächtlich herunterzuladen oder als Energiequelle zu nutzen"
     }
   },
   "exceptions": {

@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import json
 import logging
-from pathlib import Path
 from datetime import datetime as dt, timedelta
 
 try:
@@ -11,8 +9,10 @@ except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
+from aiohttp import ClientError
 from homeassistant.core import (
     HomeAssistant,
+    callback,
     SupportsResponse,
     ServiceCall,
     ServiceResponse,
@@ -50,13 +50,27 @@ from .const import (
     SERVICE_EXPORT,
     SERVICE_REPORT,
     SERVICE_DATA_ACT_EXPORT,
-    DATA_ACT_EXPORT_DIR,
+    DATA_ACT_NIGHTLY_HOUR,
+    OPTION_FETCH_DATA_ACT,
+    DEFAULT_FETCH_DATA_ACT,
+    OPTION_DATA_ACT_NIGHTLY,
+    DEFAULT_DATA_ACT_NIGHTLY,
+    OPTION_ENERGY_SOURCE,
+    DEFAULT_ENERGY_SOURCE,
+    ENERGY_SOURCE_DATA_ACT,
     OPTION_UPDATE_INTERVAL_DAILY,
     DEFAULT_UPDATE_INTERVAL_DAILY,
     OPTION_REFRESH_ENERGY_NIGHTLY,
     DEFAULT_REFRESH_ENERGY_NIGHTLY,
 )
 from .coordinator import SystemCoordinator, DailyDataCoordinator
+from .data_act import (
+    DataActCoordinator,
+    async_import_series_statistics,
+    export_dir,
+    nightly_minute,
+    store_export,
+)
 from .utils import RedactSecretsFilter, is_transient_login_error
 
 _LOGGER = logging.getLogger(__name__)
@@ -123,6 +137,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     refresh_energy_nightly = entry.options.get(
         OPTION_REFRESH_ENERGY_NIGHTLY, DEFAULT_REFRESH_ENERGY_NIGHTLY
     )
+    fetch_data_act = entry.options.get(OPTION_FETCH_DATA_ACT, DEFAULT_FETCH_DATA_ACT)
+    data_act_nightly = entry.options.get(
+        OPTION_DATA_ACT_NIGHTLY, DEFAULT_DATA_ACT_NIGHTLY
+    )
+    energy_source = entry.options.get(OPTION_ENERGY_SOURCE, DEFAULT_ENERGY_SOURCE)
     country = entry.options.get(
         OPTION_COUNTRY, entry.data.get(OPTION_COUNTRY, DEFAULT_COUNTRY)
     )
@@ -169,6 +188,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     recovery.record_setup_success()
     hass.data[DOMAIN][entry.entry_id]["system_coordinator"] = system_coordinator
 
+    data_act_coordinator: DataActCoordinator | None = None
+    if fetch_data_act:
+        # Loaded before the daily data, which can use it as energy source
+        data_act_coordinator = DataActCoordinator(hass, api, entry)
+        await data_act_coordinator.async_load_stored()
+        hass.data[DOMAIN][entry.entry_id]["data_act_coordinator"] = data_act_coordinator
+
     # Daily data coordinator is fetched once by default (to get all entities), but not updated on a regular basis
     # to prevent quota errors
     daily_data_coordinator = DailyDataCoordinator(
@@ -190,6 +216,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             async_track_time_change(
                 hass, _refresh_daily_data, hour=0, minute=30, second=0
             )
+        )
+
+    if data_act_coordinator is not None:
+        _setup_data_act(
+            hass,
+            entry,
+            data_act_coordinator,
+            system_coordinator,
+            daily_data_coordinator,
+            nightly=data_act_nightly,
+            energy_source=energy_source,
         )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -236,25 +273,25 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         }
 
     async def handle_data_act_export(call: ServiceCall) -> ServiceResponse:
-        """Downloads the previous day's raw data from the EU Data Act portal into <config>/mypyllant/"""
-        api = MyPyllantAPI(username, password, brand, country)
-        try:
-            data_act_export = await api.get_data_act_export()
-        except (DataActNotAvailable, AuthenticationFailed) as e:
-            raise HomeAssistantError(f"EU Data Act export failed: {e}") from e
-        finally:
-            await api.aiohttp_session.close()
+        """
+        Downloads the previous day's raw data from the EU Data Act portal into <config>/mypyllant/
 
-        file_path = Path(
-            hass.config.path(DATA_ACT_EXPORT_DIR, data_act_export.file_name)
+        With EU Data Act sensors enabled, they're updated as well
+        """
+        coordinator: DataActCoordinator | None = hass.data[DOMAIN][entry.entry_id].get(
+            "data_act_coordinator"
         )
+        try:
+            if coordinator is not None:
+                data_act_export, file_path = await coordinator.async_fetch()
+            else:
+                data_act_export = await api.get_data_act_export()
+                file_path = await hass.async_add_executor_job(
+                    store_export, export_dir(hass), data_act_export
+                )
+        except (DataActNotAvailable, AuthenticationFailed, ClientError) as e:
+            raise HomeAssistantError(f"EU Data Act export failed: {e}") from e
 
-        def _write() -> None:
-            file_path.parent.mkdir(exist_ok=True)
-            with file_path.open("w") as fh:
-                json.dump(data_act_export.to_dict(), fh)
-
-        await hass.async_add_executor_job(_write)
         response: dict = {
             "file": str(file_path),
             "system_ids": data_act_export.system_ids,
@@ -314,6 +351,55 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         supports_response=SupportsResponse.ONLY,
     )
     return True
+
+
+def _setup_data_act(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    data_act_coordinator: DataActCoordinator,
+    system_coordinator: SystemCoordinator,
+    daily_data_coordinator: DailyDataCoordinator,
+    nightly: bool,
+    energy_source: str,
+) -> None:
+    @callback
+    def _on_data_act_update() -> None:
+        async_import_series_statistics(
+            hass, data_act_coordinator.data, system_coordinator
+        )
+        if energy_source == ENERGY_SOURCE_DATA_ACT:
+            entry.async_create_background_task(
+                hass,
+                daily_data_coordinator.async_request_refresh(),
+                "mypyllant_data_act_energy_refresh",
+            )
+
+    entry.async_on_unload(data_act_coordinator.async_add_listener(_on_data_act_update))
+    # Statistics of the stored export, they're overwritten with the same values if already imported
+    async_import_series_statistics(hass, data_act_coordinator.data, system_coordinator)
+
+    async def _fetch(now: dt | None = None) -> None:
+        try:
+            await data_act_coordinator.async_fetch()
+        except Exception:  # noqa: BLE001
+            _LOGGER.warning("Could not download the EU Data Act export", exc_info=True)
+
+    if nightly:
+        # Users who want a different schedule call mypyllant.data_act_export in an automation
+        entry.async_on_unload(
+            async_track_time_change(
+                hass,
+                _fetch,
+                hour=DATA_ACT_NIGHTLY_HOUR,
+                minute=nightly_minute(entry.entry_id),
+                second=0,
+            )
+        )
+    if data_act_coordinator.data is None:
+        # First export right after enabling, instead of waiting for the night or a service call
+        entry.async_create_background_task(
+            hass, _fetch(), "mypyllant_data_act_first_export"
+        )
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

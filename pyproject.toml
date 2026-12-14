@@ -1,10 +1,10 @@
 [project]
 name = "mypyllant-component"
-version = "0.9.26b1"
+version = "0.9.26b2"
 readme = "README.md"
 requires-python = ">=3.14.2"
 dependencies = [
-    "myPyllant==0.9.23b1",
+    "myPyllant==0.9.23b2",
     "requests>=2.32.0",
 ]
 

@@ -42,6 +42,14 @@ from .const import (
     OPTION_DEFAULT_QUICK_VETO_DURATION,
     OPTION_REFRESH_DELAY,
     OPTION_REFRESH_ENERGY_NIGHTLY,
+    OPTION_FETCH_DATA_ACT,
+    DEFAULT_FETCH_DATA_ACT,
+    OPTION_DATA_ACT_NIGHTLY,
+    DEFAULT_DATA_ACT_NIGHTLY,
+    OPTION_ENERGY_SOURCE,
+    DEFAULT_ENERGY_SOURCE,
+    ENERGY_SOURCE_API,
+    ENERGY_SOURCE_DATA_ACT,
     OPTION_TIME_PROGRAM_OVERWRITE,
     OPTION_UPDATE_INTERVAL,
     OPTION_DEFAULT_HOLIDAY_DURATION,
@@ -186,6 +194,31 @@ OPTIONS_SCHEMA = vol.Schema(
             OPTION_FETCH_EEBUS,
             default=DEFAULT_FETCH_EEBUS,
         ): bool,
+        vol.Required(
+            OPTION_FETCH_DATA_ACT,
+            default=DEFAULT_FETCH_DATA_ACT,
+        ): bool,
+        vol.Required(
+            OPTION_DATA_ACT_NIGHTLY,
+            default=DEFAULT_DATA_ACT_NIGHTLY,
+        ): bool,
+        vol.Required(
+            OPTION_ENERGY_SOURCE,
+            default=DEFAULT_ENERGY_SOURCE,
+        ): selector.SelectSelector(
+            selector.SelectSelectorConfig(
+                options=[
+                    selector.SelectOptionDict(
+                        value=ENERGY_SOURCE_API, label="myVAILLANT API"
+                    ),
+                    selector.SelectOptionDict(
+                        value=ENERGY_SOURCE_DATA_ACT,
+                        label="EU Data Act (previous day)",
+                    ),
+                ],
+                mode=selector.SelectSelectorMode.LIST,
+            ),
+        ),
     }
 )
 
@@ -207,6 +240,11 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                 OPTION_REFRESH_ENERGY_NIGHTLY
             ):
                 errors["base"] = "energy_refresh_conflict"
+            elif not user_input.get(OPTION_FETCH_DATA_ACT) and (
+                user_input.get(OPTION_DATA_ACT_NIGHTLY)
+                or user_input.get(OPTION_ENERGY_SOURCE) == ENERGY_SOURCE_DATA_ACT
+            ):
+                errors["base"] = "data_act_required"
             else:
                 return self.async_create_entry(data=user_input)
 

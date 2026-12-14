@@ -4,6 +4,23 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.26b2
+
+Pre-release with sensors and statistics from Vaillant's EU Data Act portal.
+
+* New option "Enable EU Data Act sensors" adds lifetime energy meters, daily compressor runtime and starts, compressor
+  frequency, air inlet temperature, minimum water pressure, compressor operating hours, faults, daily heating and hot
+  water efficiency and grid load limitation (§14a EnWG). All values are from the previous day ([docs](https://signalkraft.com/mypyllant-component/entities/data-act/))
+* eBUS readings (compressor frequency, air inlet, flow and return temperature, pump PWM, water pressure) are imported
+  as hourly long-term statistics with their original timestamps
+* New option "Download the EU Data Act export nightly". There's no interval setting: for a different schedule, call
+  `mypyllant.data_act_export` from an automation ([example](https://signalkraft.com/mypyllant-component/entities/data-act/#custom-schedule)),
+  which now updates the sensors as well
+* New option "Source of energy sensors": with `EU Data Act (previous day)`, the existing energy sensors and their
+  hourly statistics use the export's meter readings instead of myVAILLANT API requests
+* Only the newest seven exports are kept in `<config>/mypyllant/`
+* Requires myPyllant 0.9.23b2
+
 ## v0.9.26b1
 
 Pre-release with raw device data from Vaillant's EU Data Act portal.

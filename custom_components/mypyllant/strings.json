@@ -86,12 +86,16 @@
           "fetch_mpc": "Fetch real-time power usage (not supported on every system)",
           "fetch_ambisense_rooms": "Fetch Ambisense Room Thermostats",
           "fetch_energy_management": "Fetch Energy Management Data",
-          "fetch_eebus": "Fetch EEBUS Data"
+          "fetch_eebus": "Fetch EEBUS Data",
+          "fetch_data_act": "Enable EU Data Act sensors (previous day's data, EU only, experimental)",
+          "data_act_nightly": "Download the EU Data Act export once per night (needs EU Data Act sensors)",
+          "energy_source": "Source of energy sensors"
         }
       }
     },
     "error": {
-      "energy_refresh_conflict": "Set either seconds between energy data updates or the nightly energy data refresh, not both"
+      "energy_refresh_conflict": "Set either seconds between energy data updates or the nightly energy data refresh, not both",
+      "data_act_required": "Enable EU Data Act sensors to download them nightly or to use them as energy source"
     }
   },
   "exceptions": {
