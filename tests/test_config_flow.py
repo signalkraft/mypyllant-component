@@ -113,12 +113,17 @@ async def test_reconfigure_changes_account(hass: HomeAssistant):
             "custom_components.mypyllant.config_flow.validate_input",
             return_value="new@example.com",
         ),
-        mock.patch("custom_components.mypyllant.async_setup_entry", return_value=True),
+        mock.patch(
+            "custom_components.mypyllant.async_setup_entry", return_value=True
+        ) as setup_entry,
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
             user_input={**test_user_input, "username": "new@example.com"},
         )
+        # The reload runs in a task, wait for it while setup is still mocked
+        await hass.async_block_till_done()
+    setup_entry.assert_called_once()
     assert result["type"] == data_entry_flow.FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert entry.title == "new@example.com"
