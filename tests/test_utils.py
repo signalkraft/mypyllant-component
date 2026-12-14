@@ -7,7 +7,11 @@ from custom_components.mypyllant.utils import (
     RedactSecretsFilter,
     is_transient_login_error,
 )
-from myPyllant.http_client import AuthenticationFailed, LoginEndpointInvalid
+from myPyllant.http_client import (
+    AuthenticationFailed,
+    AuthenticationFailedReason,
+    LoginEndpointInvalid,
+)
 
 
 async def test_log_on_entity_exception(caplog):
@@ -79,6 +83,20 @@ def test_redact_session_cookies():
 
 
 def test_is_transient_login_error():
-    assert is_transient_login_error(AuthenticationFailed("Could not get login URL"))
+    assert is_transient_login_error(
+        AuthenticationFailed(
+            "Could not get login URL", reason=AuthenticationFailedReason.NO_LOGIN_FORM
+        )
+    )
+    assert is_transient_login_error(
+        AuthenticationFailed(
+            "Login failed", reason=AuthenticationFailedReason.ALTCHA_FAILED
+        )
+    )
     assert not is_transient_login_error(AuthenticationFailed("Login failed"))
+    assert not is_transient_login_error(
+        AuthenticationFailed(
+            "Login failed", reason=AuthenticationFailedReason.INVALID_CREDENTIALS
+        )
+    )
     assert not is_transient_login_error(LoginEndpointInvalid())

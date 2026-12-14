@@ -18,6 +18,7 @@ from myPyllant.api import (
 )
 from myPyllant.http_client import (
     AuthenticationFailed,
+    AuthenticationFailedReason,
     LoginEndpointInvalid,
     RealmInvalid,
 )
@@ -257,6 +258,17 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         )
 
 
+# Form errors for the reasons Keycloak gives for rejecting a login, others are authentication_failed
+AUTHENTICATION_FAILED_ERRORS = {
+    AuthenticationFailedReason.INVALID_CREDENTIALS: "invalid_credentials",
+    AuthenticationFailedReason.ALTCHA_FAILED: "altcha_failed",
+    AuthenticationFailedReason.ACTION_REQUIRED: "action_required",
+    AuthenticationFailedReason.REJECTED: "login_rejected",
+    # The login page is down for maintenance
+    AuthenticationFailedReason.NO_LOGIN_FORM: "cannot_connect",
+}
+
+
 class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
     VERSION = 1  # This needs to be changed if a migration is necessary
 
@@ -276,8 +288,9 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
         """
         try:
             return await validate_input(self.hass, user_input), {}, {}
-        except AuthenticationFailed:
-            return None, {"base": "authentication_failed"}, {}
+        except AuthenticationFailed as e:
+            error = AUTHENTICATION_FAILED_ERRORS.get(e.reason, "authentication_failed")
+            return None, {"base": error}, {"detail": e.detail or ""}
         except LoginEndpointInvalid as e:
             if is_transient_login_error(e):
                 return None, {"base": "cannot_connect"}, {}

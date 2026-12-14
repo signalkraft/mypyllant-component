@@ -231,10 +231,10 @@ class MyPyllantCoordinator(DataUpdateCoordinator):
         except (AuthenticationFailed, LoginEndpointInvalid, RealmInvalid) as e:
             if is_transient_login_error(e):
                 raise UpdateFailed(
-                    f"myVAILLANT login is currently not available: {e.__cause__}"
+                    f"myVAILLANT login is currently not available: {e.__cause__ or e}"
                 ) from e
             raise ConfigEntryAuthFailed(
-                f"Could not log in to myVAILLANT as {self.api.username}"
+                f"Could not log in to myVAILLANT as {self.api.username}: {e}"
             ) from e
 
     def _invalidate_session_on_auth_error(self, exc_info: ClientResponseError) -> None:

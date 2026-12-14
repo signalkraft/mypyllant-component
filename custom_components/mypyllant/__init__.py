@@ -167,10 +167,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if isinstance(
             e, (AuthenticationFailed, LoginEndpointInvalid, RealmInvalid)
         ) and not is_transient_login_error(e):
-            raise ConfigEntryAuthFailed from e
+            raise ConfigEntryAuthFailed(
+                f"Could not log in to myVAILLANT as {username}: {e}"
+            ) from e
         delay = recovery.record_setup_failure()
         raise ConfigEntryNotReady(
-            f"myVAILLANT login failed, next attempt in {delay}s"
+            f"myVAILLANT login failed ({e.__cause__ or e}), next attempt in {delay}s"
         ) from e
 
     system_coordinator = SystemCoordinator(

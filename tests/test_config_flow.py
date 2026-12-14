@@ -8,7 +8,12 @@ from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 
-from myPyllant.http_client import LoginEndpointInvalid, RealmInvalid
+from myPyllant.http_client import (
+    AuthenticationFailed,
+    AuthenticationFailedReason,
+    LoginEndpointInvalid,
+    RealmInvalid,
+)
 
 from custom_components.mypyllant.const import DOMAIN
 from tests.utils import test_user_input
@@ -71,6 +76,47 @@ async def test_user_flow_login_errors(hass: HomeAssistant, error, expected):
     result = await _submit_user_flow(hass, error)
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["errors"] == expected
+
+
+@pytest.mark.parametrize(
+    "reason,detail,expected",
+    [
+        (
+            AuthenticationFailedReason.INVALID_CREDENTIALS,
+            "Невірний логін або пароль",
+            "invalid_credentials",
+        ),
+        (
+            AuthenticationFailedReason.ALTCHA_FAILED,
+            "Altcha verification failed",
+            "altcha_failed",
+        ),
+        (
+            AuthenticationFailedReason.ACTION_REQUIRED,
+            "Terms & Conditions",
+            "action_required",
+        ),
+        (
+            AuthenticationFailedReason.REJECTED,
+            "Account is disabled",
+            "login_rejected",
+        ),
+        (AuthenticationFailedReason.NO_LOGIN_FORM, None, "cannot_connect"),
+        (AuthenticationFailedReason.UNKNOWN, None, "authentication_failed"),
+    ],
+)
+async def test_user_flow_authentication_failed(
+    hass: HomeAssistant, reason, detail, expected
+):
+    """
+    Shows why Keycloak rejected the login, see
+    https://github.com/signalkraft/mypyllant-component/issues/536
+    """
+    result = await _submit_user_flow(
+        hass, AuthenticationFailed("Login failed", reason=reason, detail=detail)
+    )
+    assert result["errors"] == {"base": expected}
+    assert result["description_placeholders"] == {"detail": detail or ""}
 
 
 async def test_user_flow_country_not_supported(hass: HomeAssistant):

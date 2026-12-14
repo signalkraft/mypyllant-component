@@ -4,6 +4,16 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.26b3
+
+Pre-release that says why the myVAILLANT login was rejected.
+
+* The login form now shows the reason Vaillant's login page gave, i.e. a rejected e-mail address or password, a
+  failed bot check (ALTCHA) or an action to complete in the myVAILLANT app first, instead of "Authentication failed"
+  (#536). Reauthentication and the logs say the same
+* A rejected bot check no longer asks for a new password. It's retried later, like an outage of the login page
+* Requires myPyllant 0.9.23b3
+
 ## v0.9.26b2
 
 Pre-release with sensors and statistics from Vaillant's EU Data Act portal.
