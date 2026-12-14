@@ -7,15 +7,17 @@
 
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
-    height: 80px;
+    /* Sized in rem like the header, which grows with the root font size on wider screens */
+    height: 3.6rem;
     width: auto;
     position: absolute;
-    margin-top: -10px;
+    /* Centers the logo vertically in the header and tabs */
+    margin-top: -0.625rem;
 }
 
 :root {
-    /* Space for the logo, which overflows the header */
-    --logo-offset: 70px;
+    /* Space for the logo, which overflows the header, and a gap to the title */
+    --logo-offset: 4.2rem;
 }
 
 .md-header__title {
@@ -33,13 +35,6 @@
         padding-left: 0;
     }
 }
-/* More room between the logo and the title/tabs on larger screens */
-@media screen and (min-width: 100em) {
-    :root {
-        --logo-offset: 110px;
-    }
-}
-
 /* Show a link icon instead of the pilcrow next to headings */
 :root {
     --headerlink-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg>');
