@@ -3,7 +3,7 @@ services:
     ports:
       - "8123:8123"
     container_name: homeassistant
-    image: "homeassistant/home-assistant:stable"
+    image: &homeassistant-image "homeassistant/home-assistant:2026.12.2"
     env_file:
       - ./docker/.env
     volumes:
@@ -13,3 +13,23 @@ services:
       - ./custom_components/mypyllant/:/tmp/mypyllant-component
       - /etc/localtime:/etc/localtime:ro
     entrypoint: [ "/init-custom" ]
+
+  # Mocked with myPyllant's test data, for scripts/update_dashboard_screenshot.py
+  homeassistant-screenshot:
+    profiles: [ "screenshot" ]
+    ports:
+      - "8124:8123"
+    container_name: homeassistant-screenshot
+    image: *homeassistant-image
+    environment:
+      MYVAILLANT_USER: test@example.com
+      MYVAILLANT_PASSWORD: test
+      MYVAILLANT_BRAND: vaillant
+      MYVAILLANT_COUNTRY: germany
+      TZ: Europe/Berlin
+    volumes:
+      - ./docker/screenshot:/screenshot:ro
+      - ./docker/config.tar.gz:/tmp/config.tar.gz
+      - ../myPyllant/src/myPyllant:/tmp/myPyllant
+      - ./custom_components/mypyllant/:/tmp/mypyllant-component
+    entrypoint: [ "/screenshot/entrypoint.sh" ]
