@@ -249,7 +249,8 @@ async def test_data_act_first_and_nightly_export(
         )
         config_entry.add_to_hass(hass)
         await hass.config_entries.async_setup(config_entry.entry_id)
-        await hass.async_block_till_done()
+        # The first export runs as a background task
+        await hass.async_block_till_done(wait_background_tasks=True)
 
         # Without a stored export, the first one is downloaded right away and its sensors are added
         assert get_export.call_count == 1
