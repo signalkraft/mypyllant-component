@@ -4,6 +4,20 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.26
+
+Release with sensors and statistics from Vaillant's EU Data Act portal and clearer login errors.
+
+* New service `mypyllant.data_act_export` downloads the previous day's raw data from the [EU Data Act portal](https://www.eu-data-act.vaillant-group.com) into `<config>/mypyllant/`, including the 5-minute return temperature, modulation and burner/compressor values the myVAILLANT API doesn't provide (#538), thanks @samuele87 for finding the data and testing, and @Misterzeh for testing
+* New option "Enable EU Data Act sensors" adds lifetime energy meters, daily compressor runtime and starts (#327), compressor frequency, air inlet temperature, minimum water pressure (#533), compressor operating hours, faults, daily heating and hot water efficiency and grid load limitation (§14a EnWG). All values are from the previous day ([docs](https://signalkraft.com/mypyllant-component/entities/data-act/))
+* eBUS readings (flow and return temperature, modulation of gas boilers, compressor frequency, air inlet temperature, pump PWM, water pressure) are imported as hourly long-term statistics with their original timestamps
+* New option "Download the EU Data Act export nightly", or call `mypyllant.data_act_export` from an automation ([example](https://signalkraft.com/mypyllant-component/entities/data-act/#custom-schedule))
+* New option "Source of energy sensors": with `EU Data Act (previous day)`, the existing energy sensors and their hourly statistics use the export's meter readings instead of myVAILLANT API requests
+* The login form now shows the reason Vaillant's login page gave, i.e. a rejected e-mail address or password, a failed bot check (ALTCHA) or an action to complete in the myVAILLANT app first, instead of "Authentication failed" (#536)
+* A rejected bot check no longer asks for a new password. It's retried later, like an outage of the login page
+* Experimental and EU only: the portal isn't an official API and may change
+* Requires myPyllant 0.9.23
+
 ## v0.9.26b3
 
 Pre-release that says why the myVAILLANT login was rejected.
