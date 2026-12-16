@@ -39,8 +39,9 @@ jobs:
                         echo "$version is already tagged, nothing to release"
                         exit 0
                     fi
+                    # Pre-releases (a1, b1, rc1) sort before their release with a ~
                     latest="$(git tag -l 'v*' --sort=-v:refname | head -1)"
-                    if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" "$version" | sort -V | tail -1)" != "$version" ]; then
+                    if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" "$version" | sed -E 's/(a|b|rc)([0-9]+)$/~\1\2/' | sort -V | tail -1 | tr -d '~')" != "$version" ]; then
                         echo "::error::CHANGELOG.md version $version is not newer than $latest"
                         exit 1
                     fi
