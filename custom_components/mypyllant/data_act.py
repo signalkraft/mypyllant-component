@@ -80,6 +80,11 @@ SERIES_NAMES = {
     "ReturnTemperatureSensor": "Return Temperature",
     "BuildPumpPWM": "Pump PWM",
     "waterPressure": "Water Pressure",
+    # Status values of boilers (and the hydraulic module of heat pumps)
+    "flowTemperature": "Flow Temperature (Status)",
+    "returnTemperature": "Return Temperature (Status)",
+    "modulationValue1": "Modulation",
+    "modulationValue2": "Modulation 2",
 }
 UNIT_CLASSES = {
     UnitOfTemperature.CELSIUS: "temperature",

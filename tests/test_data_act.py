@@ -27,6 +27,7 @@ from custom_components.mypyllant.data_act import (
     DataActCoordinator,
     nightly_minute,
     parse_export,
+    SERIES_NAMES,
     statistic_slug,
     store_export,
     stored_exports,
@@ -365,6 +366,9 @@ async def test_import_series_statistics(hass, test_data) -> None:
     imports = get_instance.return_value.async_import_statistics.call_args_list
     assert len(imports) == len(data.series)
     metadata = {c.args[0]["statistic_id"]: c.args[0] for c in imports}
+    names = [m["name"] for m in metadata.values()]
+    assert len(names) == len(set(names)), "Every statistic needs its own name"
+    assert all(key.name in SERIES_NAMES for key in data.series)
     key, values = next(
         (k, v) for k, v in data.series.items() if k.name == "CompressorFrequencySignal"
     )
