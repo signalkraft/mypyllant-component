@@ -8,6 +8,7 @@ from aiohttp import ClientConnectionError
 from homeassistant import data_entry_flow
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
@@ -22,7 +23,10 @@ from custom_components.mypyllant.const import (
     OPTION_REFRESH_ENERGY_NIGHTLY,
     OPTION_UPDATE_INTERVAL_DAILY,
 )
-from custom_components.mypyllant import async_setup_entry
+from custom_components.mypyllant import (
+    async_remove_config_entry_device,
+    async_setup_entry,
+)
 from custom_components.mypyllant.config_flow import DATA_SCHEMA
 from tests.utils import get_config_entry, test_user_input
 
@@ -171,3 +175,36 @@ async def test_options_energy_refresh_conflict(hass):
     assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
     assert config_entry.options[OPTION_REFRESH_ENERGY_NIGHTLY] is True
     assert OPTION_UPDATE_INTERVAL_DAILY not in config_entry.options
+
+
+async def test_remove_stale_device(
+    hass,
+    mypyllant_aioresponses,
+    mocked_api: MyPyllantAPI,
+):
+    test_data = load_test_data(DATA_DIR / "heatpump_heat_curve")
+    with mypyllant_aioresponses(test_data) as _:
+        config_entry = get_config_entry()
+        config_entry.add_to_hass(hass)
+        await hass.config_entries.async_setup(config_entry.entry_id)
+        await hass.async_block_till_done()
+
+        device_registry = dr.async_get(hass)
+        devices = dr.async_entries_for_config_entry(
+            device_registry, config_entry.entry_id
+        )
+        assert devices
+        for device in devices:
+            if er.async_entries_for_device(er.async_get(hass), device.id):
+                assert not await async_remove_config_entry_device(
+                    hass, config_entry, device
+                )
+
+        stale = device_registry.async_get_or_create(
+            config_entry_id=config_entry.entry_id,
+            identifiers={(DOMAIN, "removed_room_device")},
+        )
+        assert await async_remove_config_entry_device(hass, config_entry, stale)
+
+        await hass.config_entries.async_unload(config_entry.entry_id)
+    await mocked_api.aiohttp_session.close()

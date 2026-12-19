@@ -22,7 +22,7 @@ from homeassistant.exceptions import (
     ConfigEntryNotReady,
     HomeAssistantError,
 )
-from homeassistant.helpers import selector
+from homeassistant.helpers import device_registry as dr, entity_registry as er, selector
 from homeassistant.helpers.event import async_track_time_change
 
 from myPyllant import export, report
@@ -402,6 +402,22 @@ def _setup_data_act(
         entry.async_create_background_task(
             hass, _fetch(), "mypyllant_data_act_first_export"
         )
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: ConfigEntry, device_entry: dr.DeviceEntry
+) -> bool:
+    """Allow deleting devices that are no longer provided, e.g. removed thermostats"""
+    entity_registry = er.async_get(hass)
+    for entity in er.async_entries_for_device(
+        entity_registry, device_entry.id, include_disabled_entities=True
+    ):
+        if entity.config_entry_id != entry.entry_id:
+            continue
+        state = hass.states.get(entity.entity_id)
+        if state is not None and not state.attributes.get("restored"):
+            return False
+    return True
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
