@@ -4,6 +4,12 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.27
+
+Bugfix release for devices that are no longer in the heating system.
+
+* Devices that are no longer provided, like removed AmbiSense thermostats, can now be deleted from the device page (#554), thanks @Hufi86 for reporting
+
 ## v0.9.26
 
 Release with sensors and statistics from Vaillant's EU Data Act portal and clearer login errors.
