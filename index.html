@@ -1,0 +1,1504 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Home Assistant component that interfaces with the myVAILLANT API (and branded versions of it, such as the MiGo Link app from Saunier Duval &amp; Bulex).">
+      
+      
+      
+        <link rel="canonical" href="https://signalkraft.com/mypyllant-component/">
+      
+      
+      
+        <link rel="next" href="automations/">
+      
+      
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="assets/images/favicon.png">
+        
+      
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>Getting Started - myPyllant Library &amp; Home Assistant Component</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+<meta property="og:type" content="website">
+<meta property="og:title" content="myPyllant Library &amp; Home Assistant Component">
+<meta property="og:description" content="Home Assistant component that interfaces with the myVAILLANT API (and branded versions of it, such as the MiGo Link app from Saunier Duval &amp; Bulex).">
+<meta property="og:image" content="https://signalkraft.com/mypyllant-component/assets/images/social/index.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://signalkraft.com/mypyllant-component/">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:title" content="myPyllant Library &amp; Home Assistant Component">
+<meta property="twitter:description" content="Home Assistant component that interfaces with the myVAILLANT API (and branded versions of it, such as the MiGo Link app from Saunier Duval &amp; Bulex).">
+<meta property="twitter:image" content="https://signalkraft.com/mypyllant-component/assets/images/social/index.png">
+<link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#getting-started" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="myPyllant Library &amp; Home Assistant Component" class="md-header__button md-logo" aria-label="myPyllant Library &amp; Home Assistant Component" data-md-component="logo">
+      
+  <img src="assets/logo-white.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            myPyllant Library &amp; Home Assistant Component
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Getting Started
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 5.5a3.498 3.498 0 0 1-6.062 2.385l-5.112 3.021a3.5 3.5 0 0 1 0 2.188l5.112 3.021a3.5 3.5 0 1 1-.764 1.29l-5.112-3.02a3.499 3.499 0 1 1-3.843-5.642 3.5 3.5 0 0 1 3.843.872l5.112-3.021A3.5 3.5 0 1 1 20 5.5m-1.5 13a2 2 0 1 0-3.999-.001 2 2 0 0 0 3.999.001m0-13a2 2 0 1 0-3.999-.001A2 2 0 0 0 18.5 5.5M5.5 14a2 2 0 1 0 .001-3.999A2 2 0 0 0 5.5 14"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/signalkraft/mypyllant-component/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="automations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Automations &amp; Cards
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="entities/" class="md-tabs__link">
+          
+  
+  
+  Entities &amp; Data Sources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="services/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Services
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="contributing/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="library/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI &amp; Python Library
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="myPyllant Library &amp; Home Assistant Component" class="md-nav__button md-logo" aria-label="myPyllant Library &amp; Home Assistant Component" data-md-component="logo">
+      
+  <img src="assets/logo-white.png" alt="logo">
+
+    </a>
+    myPyllant Library &amp; Home Assistant Component
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/signalkraft/mypyllant-component/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tested-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tested Setups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-brands-countries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Brands &amp; Countries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Known Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lack-of-test-data-for-different-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lack of Test Data for Different Systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-quota-exceeded-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting Quota Exceeded Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vaillant-api-is-occasionally-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vaillant API is occasionally unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#some-features-that-are-available-on-the-controller-or-in-the-maintenance-settings-are-not-available" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Some features that are available on the controller or in the maintenance settings are not available
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-modes-in-home-assistant-and-the-myvaillant-app-dont-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The modes in Home Assistant and the myVAILLANT app don't match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#energy-efficiency-sensors-are-delayed-incomplete-behave-oddly-around-midnight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy &amp; Efficiency Sensors are delayed / incomplete / behave oddly around midnight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations &amp; Cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities &amp; Data Sources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities &amp; Data Sources
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities &amp; Data Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="entities/data-act/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EU Data Act Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contributing/reverse-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reverse Engineering Android Apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI &amp; Python Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body="">
+                
+                  
+  
+  
+
+
+<p><a href=""><img align="right" alt="myPyllant" src="assets/logo.png" width="25%"></a></p>
+<h1 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Link to this section">¶</a></h1>
+<p><a href="https://github.com/signalkraft/mypyllant-component/releases"><img alt="GitHub Release" src="https://img.shields.io/github/release/signalkraft/mypyllant-component.svg"></a>
+<a href="https://github.com/signalkraft/mypyllant-component/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/signalkraft/mypyllant-component.svg"></a>
+<a href="https://github.com/signalkraft/mypyllant-component/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/signalkraft/mypyllant-component/build-test.yaml"></a>
+<a href="https://github.com/sponsors/signalkraft"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/signalkraft?label=Sponsor&amp;logo=GitHub"></a></p>
+<p>Home Assistant component that interfaces with the myVAILLANT API
+(and branded versions of it, such as the MiGo Link app from Saunier Duval &amp; Bulex).
+Uses the <a href="https://github.com/signalkraft/mypyllant">myPyllant Python library</a>.</p>
+<p>If this integration is useful to you, you can support its development by
+<a href="https://github.com/sponsors/signalkraft">sponsoring me on GitHub</a> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"></path></svg></span></p>
+<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Link to this section">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol>
+<li>The developers are not affiliated with Vaillant, we take no responsibility for anything that happens to your devices because of this library</li>
+<li>This integration is not compatible with systems that use sensoAPP and multiMATIC</li>
+</ol>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Marketplace</label><label for="__tabbed_1_2">HACS</label><label for="__tabbed_1_3">Manual</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Home Assistant 2026.11 and newer</p>
+<ol>
+<li><a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=signalkraft&amp;repository=mypyllant-component&amp;category=integration">Open myVAILLANT in the Marketplace</a>, or go to
+   Settings <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Marketplace and search for myVAILLANT</li>
+<li>Install it</li>
+<li>Restart Home Assistant</li>
+<li><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=mypyllant">Add myVaillant integration</a>, or go to
+   <a href="https://my.home-assistant.io/redirect/integrations/">Settings <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Devices &amp; services</a> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Add Integration</li>
+<li>Sign in with the email &amp; password you used in the myVAILLANT app (or MiGo app for Saunier Duval)</li>
+</ol>
+<p>Having problems? <a href="https://github.com/signalkraft/mypyllant-component/issues/new/choose">Open an issue</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>Home Assistant before 2026.11, which has no Marketplace yet</p>
+<ol>
+<li><a href="https://hacs.xyz/docs/setup/download">Install the Home Assistant Community Store (HACS)</a></li>
+<li>Search for myVAILLANT in HACS <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Integrations and download it</li>
+<li>Restart Home Assistant</li>
+<li><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=mypyllant">Add myVaillant integration</a>, or go to
+   <a href="https://my.home-assistant.io/redirect/integrations/">Settings <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Devices &amp; services</a> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Add Integration</li>
+<li>Sign in with the email &amp; password you used in the myVAILLANT app (or MiGo app for Saunier Duval)</li>
+</ol>
+<p>Having problems? <a href="https://github.com/signalkraft/mypyllant-component/issues/new/choose">Open an issue</a>.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Download <a href="https://github.com/signalkraft/mypyllant-component/releases">the latest release</a></li>
+<li>Extract the <code>custom_components</code> folder to your Home Assistant's config folder, the resulting folder structure should
+   be <code>config/custom_components/mypyllant</code></li>
+<li>Restart Home Assistant</li>
+<li><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=mypyllant">Add myVaillant integration</a>, or go to
+   <a href="https://my.home-assistant.io/redirect/integrations/">Settings <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Devices &amp; services</a> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Add Integration</li>
+<li>Sign in with the email &amp; password you used in the myVAILLANT app (or MiGo app for Saunier Duval)</li>
+</ol>
+<p>Having problems? <a href="https://github.com/signalkraft/mypyllant-component/issues/new/choose">Open an issue</a>.</p>
+</div>
+</div>
+</div>
+<h2 id="features">Features<a class="headerlink" href="#features" title="Link to this section">¶</a></h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.92 1.58-1.74 1 1.21 2.09-.59 2.18L9 7.6 7.38 6l.04-2.41H5.43v1.83H3.59l.01 2H6l1.65 1.61-.75 2.79-2.22.58-2.09-1.2-1 1.73 1.58.91-.91 1.58 1.74 1 1.19-2.09 2.23-.58.5.51 1.4-1.4-.54-.54.75-2.78 2.79-.76.53.54 1.41-1.41-.53-.54.59-2.18L16.41 4l-1-1.75-1.58.91zM20.72 4 4 20.72 5.27 22l4.89-4.89a4.99 4.99 0 0 0 7.67-2.82c.39-1.43.1-2.93-.72-4.13L22 5.27zm-1.98 5c.44.63.79 1.38 1.01 2.19s.28 1.62.21 2.42l2.69-3.2zm.58 6.95c-.32.72-.82 1.4-1.39 1.99-.59.59-1.27 1.06-1.97 1.4l4.09.72zM9 18.71l1.41 3.95 3.18-2.71c-.78.05-1.59.02-2.4-.19-.83-.22-1.57-.59-2.19-1.05"></path></svg></span> Climate Controls</p>
+<hr>
+<p>Supports climate &amp; hot water controls, as well as ventilation and circulation pumps</p>
+<p><a href="entities/#sample-entities"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.4 0 .7 0 1.1-.1l2.3-6.6-.6-.6c.7-.7 1.2-1.7 1.2-2.8 0-.7-.2-1.4-.6-2l2.2-2.2C18.5 9 19 10.4 19 12h1c.3 0 .6.1.8.2 0 0 .1 0 .1.1.4.2.8.6 1 1.1.1-.5.1-.9.1-1.4 0-5.5-4.5-10-10-10m2 6.6c-.6-.4-1.3-.6-2-.6-2.2 0-4 1.8-4 4 0 1.1.4 2.1 1.2 2.8l-2.1 2.1C5.8 15.7 5 13.9 5 12c0-3.9 3.1-7 7-7 1.6 0 3 .5 4.2 1.4zm6 5.4h-2l-3.2 9h1.9l.7-2h3.2l.7 2h1.9zm-2.2 5.7L19 16l1.2 3.7z"></path></svg></span> Set Modes &amp; Temperatures</p>
+<hr>
+<p>Control operating modes, target temperature, and presets such as holiday mode or quick veto</p>
+<p><a href="entities/#climate-entities"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 11v1.5c3.19 0 5.09 3.55 3.33 6.21l-1.09-1.09C21.06 15.96 19.85 14 18 14v1.5l-2.25-2.25zm0 11v-1.5c-3.19 0-5.09-3.55-3.33-6.21l1.09 1.09C14.94 17.04 16.15 19 18 19v-1.5l2.25 2.25zm1-19h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a5.9 5.9 0 0 1-1.5-2H5V8h14v2.59c.71.11 1.39.35 2 .72V5a2 2 0 0 0-2-2"></path></svg></span> Change Schedules</p>
+<hr>
+<p>Set the schedule for climate zones, water heaters, and circulation pumps
+ with <a href="https://signalkraft.com/mypyllant-component/services/#setting-a-time-program">a custom service</a> or <a href="entities/#calendar-entities">in the Home Assistant calendar</a></p>
+<p><a href="entities/#calendar-entities"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m16 11.78 4.24-7.33 1.73 1-5.23 9.05-6.51-3.75L5.46 19H22v2H2V3h2v14.54L9.5 8z"></path></svg></span> Track Data over Time</p>
+<hr>
+<p>Track sensor information of devices, such as temperature, humidity, operating mode, energy usage, or energy efficiency</p>
+<p><a href="entities/#sample-entities"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m16.06 13.09 5.63 5.59-3.32 3.28-5.59-5.59v-.92l2.36-2.36zm.91-2.53L16 9.6l-4.79 4.8v1.97L5.58 22 2.3 18.68l5.59-5.59h1.97l.78-.78L6.8 8.46H5.5L2.69 5.62 5.31 3l2.8 2.8v1.31L12 10.95l2.66-2.66-.96-1.01L15 5.97h-2.66l-.65-.65L15 2l.66.66v2.66L16.97 4l3.28 3.28c1.09 1.1 1.09 2.89 0 3.98l-1.97-2.01z"></path></svg></span> Diagnostic Data</p>
+<hr>
+<p>See diagnostic information, such as flow temperature, firmware versions, or water pressure.
+ Even values that are not available in the app, such as the current heating curve.</p>
+<p><a href="entities/#extra-state-attributes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h14v-8h3zm0 5.5c2.34 0 4.46.93 6 2.44l-1.2 1.18a6.79 6.79 0 0 0-4.8-1.95c-1.88 0-3.58.74-4.8 1.95L6 10.94a8.54 8.54 0 0 1 6-2.44m0 3.33c1.4 0 2.67.56 3.6 1.47l-1.2 1.17a3.4 3.4 0 0 0-2.4-.97c-.94 0-1.79.37-2.4.97L8.4 13.3a5.13 5.13 0 0 1 3.6-1.47m0 3.34c.94 0 1.7.74 1.7 1.66s-.76 1.67-1.7 1.67-1.7-.75-1.7-1.67.76-1.66 1.7-1.66"></path></svg></span> Services &amp; Automations</p>
+<hr>
+<p>Custom services to set holiday mode or quick veto temperature overrides, and their duration</p>
+<p><a href="services/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Read more</a></p>
+</li>
+</ul>
+</div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/default-dashboard.png" data-desc-position="bottom"><img alt="Default Dashboard Screenshot" src="assets/default-dashboard.png"></a></p>
+<h2 id="tested-setups">Tested Setups<a class="headerlink" href="#tested-setups" title="Link to this section">¶</a></h2>
+<p>Reported working by users, most of them are also covered by the
+<a href="https://github.com/signalkraft/myPyllant/tree/main/src/myPyllant/tests/data">test data of the myPyllant library</a>.</p>
+<p><strong>Heat pumps</strong></p>
+<ul>
+<li>Vaillant aroTHERM plus + sensoCOMFORT VRC 720 + sensoNET VR 921</li>
+<li>Vaillant aroTHERM plus + multiMATIC VRC 700 + sensoNET VR 921</li>
+<li>Vaillant aroTHERM plus + uniTOWER + recoVAIR + sensoCOMFORT VRC 720 + VR 940f</li>
+<li>Vaillant aroTHERM plus + eloBLOCK VE 28/14 + sensoCOMFORT VRC 720 + VR 940f</li>
+<li>Vaillant aroTHERM plus, two heat pumps in one system + sensoCOMFORT VRC 720 + sensoNET VR 921</li>
+<li>Vaillant flexoTHERM exclusive + multiMATIC VRC 700 + VR 920</li>
+<li>Vaillant flexoTHERM exclusive + recoVAIR VAR 360/4 E + multiMATIC VRC 700 + VR 900</li>
+<li>Vaillant flexoCOMPACT exclusive + recoVAIR VAR 360/4 + sensoCOMFORT VRC 720 + sensoNET VR 921</li>
+</ul>
+<p><strong>Boilers</strong></p>
+<ul>
+<li>Vaillant ecoTEC plus + VR 940f + sensoCOMFORT</li>
+<li>Vaillant ecoTEC plus + VRT 380f + sensoNET</li>
+<li>Vaillant ecoTEC plus VCW 20/1 + sensoCOMFORT VRC 720 + sensoNET VR 921</li>
+<li>Vaillant ecoTEC plus 296/5-5 (R6) + sensoCOMFORT VRC 720/2 + VR 70 (2 circuits) + sensoNET VR 921</li>
+<li>Vaillant ecoTEC exclusive VCW 36CF/1-7 + multiMATIC VRC 700 + sensoNET VR 921</li>
+<li>Vaillant ecoCOMPACT VSC 206/4-5 + multiMATIC VRC 700/6 + VR 920</li>
+<li>Vaillant ecoVIT + VIH R/6 uniSTORE + VR 920</li>
+<li>Saunier Duval DUOMAX F30 90 + MiSet Radio + MiLink V3</li>
+<li>Bulex Thema Condens F30/35 + Red 5 + MiPro Sense + MiLink V3</li>
+</ul>
+<p><strong>Room thermostats</strong></p>
+<ul>
+<li>Vaillant ambiSENSE radiator thermostats (VR 50) + multiMATIC VRC 700 + VR 920</li>
+<li>VR 42 controllers</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Not supported yet</p>
+<p>Systems with the newer iQconnect controls (e.g. geoCOMPACT ... iQ with VR_NEEXT) are recognized, but skipped.</p>
+</div>
+<h2 id="options">Options<a class="headerlink" href="#options" title="Link to this section">¶</a></h2>
+<p>After setting up the integration, you can configure it further in <a href="https://my.home-assistant.io/redirect/integration/?domain=mypyllant">Settings <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Devices &amp; services <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> myVAILLANT</a> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> Configure.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The integration fetches limited data by default, to avoid running into quota errors, or generating unnecessary
+errors (when trying to fetch data that' not available for your system).</p>
+<p>If you have data that's available in the myVAILLANT app, but not the integration, you probably need to modify
+the integration options starting with <code>Fetch XYZ</code>.</p>
+</div>
+<h3 id="seconds-between-updates">Seconds between updates<a class="headerlink" href="#seconds-between-updates" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Wait interval between updating (most) sensors. The energy data and efficiency sensors are controlled by the next option.
+Setting this too low can cause "quota exceeded" errors.</p>
+<p>You should restart Home Assistant after changing this setting.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is 1800 seconds.</p>
+</dd>
+</dl>
+<h3 id="seconds-between-energy-data-updates">Seconds between energy data updates<a class="headerlink" href="#seconds-between-energy-data-updates" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Wait interval between updating sensors with hourly data. Default is off, because querying for energy data can get
+you blocked by Vaillant quite easily ("quota exceeded" errors).</p>
+<p>Most users seem to be OK with 7200s (2 hours) or more.</p>
+<p>You can also schedule your own updates with an automation, for example once a day just before midnight:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Update</span><span class="nv"> </span><span class="s">myVAILLANT</span><span class="nv"> </span><span class="s">energy</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">midnight"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">single</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">triggers</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">trigger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">time</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">at</span><span class="p">:</span><span class="w"> </span><span class="s">"23:59:00"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">conditions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">actions</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">homeassistant.update_entity</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">data</span><span class="p">:</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="nt">entity_id</span><span class="p">:</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.home_heating_energy_efficiency</span>
+</span></code></pre></div>
+<p>You only need to update one of the energy entities, all of the other ones will automatically update as well.
+To reduce API queries and avoid getting blocked, you should disable energy entities in HA that you are not interested in.</p>
+<p>You should restart Home Assistant after changing this setting.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="refresh-energy-data-once-per-night">Refresh energy data once per night<a class="headerlink" href="#refresh-energy-data-once-per-night" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches energy data once per night at 00:30, so the hourly statistics of the previous day are complete. Can't be
+combined with seconds between energy data updates. Energy data is also fetched once whenever the integration loads.</p>
+<p>Leave this off if you already refresh energy data with an automation, otherwise the data is fetched twice.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="delay-in-seconds-before-refreshing-data-after-updates">Delay in seconds before refreshing data after updates<a class="headerlink" href="#delay-in-seconds-before-refreshing-data-after-updates" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>How long to wait between making a request (i.e. setting target temperature) and refreshing data.
+The Vaillant API takes some time to return the updated values. Setting this too low will return the old values.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is 5 seconds.</p>
+</dd>
+</dl>
+<h3 id="default-duration-in-hours-for-quick-veto">Default duration in hours for quick veto<a class="headerlink" href="#default-duration-in-hours-for-quick-veto" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>When setting the temperature with the climate controls, the integration uses the "quick veto" feature of the myVAILLANT
+app by default.</p>
+<p>With this option you can set for how long the temperature should stay set, before returning to the default value.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is 3 hours.</p>
+</dd>
+</dl>
+<h3 id="default-duration-in-days-for-away-mode">Default duration in days for away mode<a class="headerlink" href="#default-duration-in-days-for-away-mode" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>When the away mode preset is activated, this duration is used to for the end date.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is 365 days.</p>
+</dd>
+</dl>
+<h3 id="default-temperature-setpoint-for-away-mode">Default temperature setpoint for away mode<a class="headerlink" href="#default-temperature-setpoint-for-away-mode" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>When away mode is activated without a temperature (for example with the away mode switch), this value is set for all zones.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is 10.0°C.</p>
+</dd>
+</dl>
+<h3 id="temperature-controls-overwrite-time-program-instead-of-setting-quick-veto">Temperature controls overwrite time program instead of setting quick veto<a class="headerlink" href="#temperature-controls-overwrite-time-program-instead-of-setting-quick-veto" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>When raising or lowering the desired temperature in the myVAILLANT app, it sets a quick veto mode for a limited time
+with that new temperature, if the zone is in time controlled mode. If you want to permanently change the desired
+temperature, you need to update the time schedule.</p>
+<p>By default, this integration has the same behavior. But when enabling this option, the Home Assistant climate controls
+instead overwrite the temperatures set in the time schedule with the new value.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If quick veto is active, the climate controls will always set the quick veto temperature.</p>
+</div>
+</dd>
+</dl>
+<h3 id="fetch-real-time-statistics-not-supported-on-every-system">Fetch real-time statistics (not supported on every system)<a class="headerlink" href="#fetch-real-time-statistics-not-supported-on-every-system" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches real-time statistics from the system. This includes on/off cycles and operation time.
+If you see 404 errors in your logs after enabling this, your system doesn't support this data.
+It's best to turn it off again.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-real-time-power-usage-not-supported-on-every-system">Fetch real-time power usage (not supported on every system)<a class="headerlink" href="#fetch-real-time-power-usage-not-supported-on-every-system" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches real-time power usage of the system.
+If you see 404 errors in your logs after enabling this, your system doesn't support this data.
+It's best to turn it off again.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-system-connection-status">Fetch system connection status<a class="headerlink" href="#fetch-system-connection-status" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches connection status of the system (Connected / Offline).</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-diagnostic-trouble-codes">Fetch diagnostic trouble codes<a class="headerlink" href="#fetch-diagnostic-trouble-codes" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches diagnostic trouble codes of the system, for each connected &amp; supported device.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-ambisense-capability">Fetch Ambisense Capability<a class="headerlink" href="#fetch-ambisense-capability" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches information, whether the system has Ambisense capabilities.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-ambisense-room-thermostats-not-supported-on-every-system">Fetch Ambisense Room Thermostats (not supported on every system)<a class="headerlink" href="#fetch-ambisense-room-thermostats-not-supported-on-every-system" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches Ambisense room thermostat data.
+If you see 404 errors in your logs after enabling this, your system doesn't support this data.
+It's best to turn it off again.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-eebus-data">Fetch EEBUS Data<a class="headerlink" href="#fetch-eebus-data" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches information whether EEBUS is available or not.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="fetch-energy-management-data">Fetch Energy Management Data<a class="headerlink" href="#fetch-energy-management-data" title="Link to this section">¶</a></h3>
+<dl>
+<dd>
+<p>Fetches energy management data from EEBUS.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"></path></svg></span> Default is off.</p>
+</dd>
+</dl>
+<h3 id="country">Country<a class="headerlink" href="#country" title="Link to this section">¶</a></h3>
+<dl>
+<dd>The country you registered your myVAILLANT account in. The list of options is limited to known supported countries.</dd>
+</dl>
+<h3 id="brand">Brand<a class="headerlink" href="#brand" title="Link to this section">¶</a></h3>
+<dl>
+<dd>Brand of your HVAC equipment and app, pick Saunier Duval if you use the MiGo Link app.</dd>
+</dl>
+<h2 id="supported-brands-countries">Supported Brands &amp; Countries<a class="headerlink" href="#supported-brands-countries" title="Link to this section">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Missing a Country?</p>
+<p>If a country is missing, please <a href="https://github.com/signalkraft/myPyllant/issues/new/choose">open an issue</a>
+or <a href="contributing/#supporting-new-countries">contribute a new country to the myPyllant library</a>.</p>
+</div>
+<!-- brands:start (generated by tests/print_brands.py) -->
+
+<div class="grid cards brands">
+<ul>
+<li>
+<p><strong>Vaillant</strong></p>
+<hr>
+<ul>
+<li><img alt="🇦🇱" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e6-1f1f1.svg" title=":flag_al:"> Albania</li>
+<li><img alt="🇦🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e6-1f1f9.svg" title=":flag_at:"> Austria</li>
+<li><img alt="🇧🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e7-1f1ea.svg" title=":flag_be:"> Belgium</li>
+<li><img alt="🇧🇦" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e7-1f1e6.svg" title=":flag_ba:"> Bosnia &amp; Herzegovina</li>
+<li><img alt="🇧🇬" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e7-1f1ec.svg" title=":flag_bg:"> Bulgaria</li>
+<li><img alt="🇭🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ed-1f1f7.svg" title=":flag_hr:"> Croatia</li>
+<li><img alt="🇨🇾" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e8-1f1fe.svg" title=":flag_cy:"> Cyprus</li>
+<li><img alt="🇨🇿" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e8-1f1ff.svg" title=":flag_cz:"> Czechia</li>
+<li><img alt="🇩🇰" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e9-1f1f0.svg" title=":flag_dk:"> Denmark</li>
+<li><img alt="🇪🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ea-1f1ea.svg" title=":flag_ee:"> Estonia</li>
+<li><img alt="🇫🇮" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1eb-1f1ee.svg" title=":flag_fi:"> Finland</li>
+<li><img alt="🇫🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1eb-1f1f7.svg" title=":flag_fr:"> France</li>
+<li><img alt="🇬🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ec-1f1ea.svg" title=":flag_ge:"> Georgia</li>
+<li><img alt="🇩🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e9-1f1ea.svg" title=":flag_de:"> Germany</li>
+<li><img alt="🇬🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ec-1f1f7.svg" title=":flag_gr:"> Greece</li>
+<li><img alt="🇭🇺" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ed-1f1fa.svg" title=":flag_hu:"> Hungary</li>
+<li><img alt="🇮🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ee-1f1ea.svg" title=":flag_ie:"> Ireland</li>
+<li><img alt="🇮🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ee-1f1f9.svg" title=":flag_it:"> Italy</li>
+<li><img alt="🇽🇰" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1fd-1f1f0.svg" title=":flag_xk:"> Kosovo</li>
+<li><img alt="🇱🇻" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f1-1f1fb.svg" title=":flag_lv:"> Latvia</li>
+<li><img alt="🇱🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f1-1f1f9.svg" title=":flag_lt:"> Lithuania</li>
+<li><img alt="🇱🇺" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f1-1f1fa.svg" title=":flag_lu:"> Luxembourg</li>
+<li><img alt="🇲🇩" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f2-1f1e9.svg" title=":flag_md:"> Moldova</li>
+<li><img alt="🇳🇱" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f3-1f1f1.svg" title=":flag_nl:"> Netherlands</li>
+<li><img alt="🇳🇿" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f3-1f1ff.svg" title=":flag_nz:"> New Zealand</li>
+<li><img alt="🇲🇰" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f2-1f1f0.svg" title=":flag_mk:"> North Macedonia</li>
+<li><img alt="🇳🇴" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f3-1f1f4.svg" title=":flag_no:"> Norway</li>
+<li><img alt="🇵🇱" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f5-1f1f1.svg" title=":flag_pl:"> Poland</li>
+<li><img alt="🇵🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f5-1f1f9.svg" title=":flag_pt:"> Portugal</li>
+<li><img alt="🇷🇴" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f7-1f1f4.svg" title=":flag_ro:"> Romania</li>
+<li><img alt="🇷🇸" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f7-1f1f8.svg" title=":flag_rs:"> Serbia</li>
+<li><img alt="🇸🇰" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f8-1f1f0.svg" title=":flag_sk:"> Slovakia</li>
+<li><img alt="🇸🇮" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f8-1f1ee.svg" title=":flag_si:"> Slovenia</li>
+<li><img alt="🇪🇸" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ea-1f1f8.svg" title=":flag_es:"> Spain</li>
+<li><img alt="🇸🇪" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f8-1f1ea.svg" title=":flag_se:"> Sweden</li>
+<li><img alt="🇨🇭" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e8-1f1ed.svg" title=":flag_ch:"> Switzerland</li>
+<li><img alt="🇹🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f9-1f1f7.svg" title=":flag_tr:"> Turkey</li>
+<li><img alt="🇺🇦" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1fa-1f1e6.svg" title=":flag_ua:"> Ukraine</li>
+<li><img alt="🇬🇧" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ec-1f1e7.svg" title=":flag_gb:"> United Kingdom</li>
+<li><img alt="🇺🇿" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1fa-1f1ff.svg" title=":flag_uz:"> Uzbekistan</li>
+</ul>
+</li>
+<li>
+<p><strong>Saunier Duval</strong></p>
+<hr>
+<ul>
+<li><img alt="🇦🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e6-1f1f9.svg" title=":flag_at:"> Austria</li>
+<li><img alt="🇨🇿" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1e8-1f1ff.svg" title=":flag_cz:"> Czechia</li>
+<li><img alt="🇫🇮" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1eb-1f1ee.svg" title=":flag_fi:"> Finland</li>
+<li><img alt="🇫🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1eb-1f1f7.svg" title=":flag_fr:"> France</li>
+<li><img alt="🇬🇷" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ec-1f1f7.svg" title=":flag_gr:"> Greece</li>
+<li><img alt="🇭🇺" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ed-1f1fa.svg" title=":flag_hu:"> Hungary</li>
+<li><img alt="🇮🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ee-1f1f9.svg" title=":flag_it:"> Italy</li>
+<li><img alt="🇱🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f1-1f1f9.svg" title=":flag_lt:"> Lithuania</li>
+<li><img alt="🇱🇺" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f1-1f1fa.svg" title=":flag_lu:"> Luxembourg</li>
+<li><img alt="🇵🇱" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f5-1f1f1.svg" title=":flag_pl:"> Poland</li>
+<li><img alt="🇵🇹" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f5-1f1f9.svg" title=":flag_pt:"> Portugal</li>
+<li><img alt="🇷🇴" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f7-1f1f4.svg" title=":flag_ro:"> Romania</li>
+<li><img alt="🇸🇰" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f8-1f1f0.svg" title=":flag_sk:"> Slovakia</li>
+<li><img alt="🇪🇸" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1ea-1f1f8.svg" title=":flag_es:"> Spain</li>
+</ul>
+</li>
+<li>
+<p><strong>Bulex, Glow-worm &amp; DemirDöküm</strong></p>
+<hr>
+<p>These brands don't support country selection, just leave the option empty.</p>
+</li>
+</ul>
+</div>
+<!-- brands:end -->
+
+<h2 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Link to this section">¶</a></h2>
+<h3 id="lack-of-test-data-for-different-systems">Lack of Test Data for Different Systems<a class="headerlink" href="#lack-of-test-data-for-different-systems" title="Link to this section">¶</a></h3>
+<p>Your HVAC system might differ from the ones in <a href="#tested-setups">Tested Setups</a> above.
+If you don't see any entities, or get an error during setup, please check <a href="contributing/#debugging">Debugging</a> and
+create an issue.
+With debugging enabled, there's a chance to find the culprit in the data returned by the myVAILLANT API and fix it.</p>
+<h3 id="getting-quota-exceeded-errors">Getting Quota Exceeded Errors<a class="headerlink" href="#getting-quota-exceeded-errors" title="Link to this section">¶</a></h3>
+<p>If you are getting "Quota Exceeded" errors, you have a few options:</p>
+<ol>
+<li>Decrease update interval in the integration options. 1800s for live data updates and 7200s for energy data seems save, based on user feedback</li>
+<li>Disable energy and efficiency sensor that you don't need. Disabled sensors are skipped in the update, and reduce API calls</li>
+<li>Invite another user in the myVAILLANT app and use that one for the integration. This way at least queries from the mobile app run on a separate account</li>
+</ol>
+<p>There's no clear documentation from Vaillant about which API endpoints have quotas, what these quotas are, or how to avoid them.</p>
+<h3 id="vaillant-api-is-occasionally-unavailable">Vaillant API is occasionally unavailable<a class="headerlink" href="#vaillant-api-is-occasionally-unavailable" title="Link to this section">¶</a></h3>
+<p>The API this integration uses sometimes goes down. Before reporting an issue, check if the myVAILLANT app works normally.
+If it doesn't, there's nothing we can do about it.</p>
+<h3 id="some-features-that-are-available-on-the-controller-or-in-the-maintenance-settings-are-not-available">Some features that are available on the controller or in the maintenance settings are not available<a class="headerlink" href="#some-features-that-are-available-on-the-controller-or-in-the-maintenance-settings-are-not-available" title="Link to this section">¶</a></h3>
+<p>If you would like to request a new feature, please check that it's available in the myVAILLANT app first.
+Some data (for example quiet mode or legionella protection) are not available in the app, and therefore
+can't be supported by this integration.</p>
+<h3 id="the-modes-in-home-assistant-and-the-myvaillant-app-dont-match">The modes in Home Assistant and the myVAILLANT app don't match<a class="headerlink" href="#the-modes-in-home-assistant-and-the-myvaillant-app-dont-match" title="Link to this section">¶</a></h3>
+<p>Home Assistant has certain pre-defined modes, that can't be changed.
+<a href="entities/#climate-entities">Check the mapping of modes</a> between Home Assistant and myVAILLANT.</p>
+<h3 id="energy-efficiency-sensors-are-delayed-incomplete-behave-oddly-around-midnight">Energy &amp; Efficiency Sensors are delayed / incomplete / behave oddly around midnight<a class="headerlink" href="#energy-efficiency-sensors-are-delayed-incomplete-behave-oddly-around-midnight" title="Link to this section">¶</a></h3>
+<p>How Vaillant reports energy data, and how Home Assistant deals with sensor data is not a good match:</p>
+<ul>
+<li>Vaillant's API provides energy data in hourly increments, some time after the full hour has passed (let's say at 10:30am for the energy data from 9-10am)</li>
+<li>This integration fetches energy data every hour, for the current day, up to the current time<ul>
+<li>Depending on when your HA schedules this hourly update, it may happen right after Vaillant provides the new hourly data, or almost an hour later</li>
+<li>Home Assistant doesn't support setting a past date for a sensor reading, the value is always displayed at the time when it was saved</li>
+<li>Home Assistant also doesn't let you pick when to schedule the hourly update exactly, it depends on when the integration was initialized</li>
+<li>Data for the whole day is fetched, so that the total is correct even if the API is temporarily unavailable, or the integration misses an hour window for some other reason </li>
+</ul>
+</li>
+<li>Worst case, you end up with a 30min delay from Vaillant and a 59min delay from the integration: Your energy data from 9-10am will show up at 11:29am. Best case is probably around 10:30am.</li>
+<li>After midnight, the integration will fetch data for the new day, which will be empty until the first full hour + delay has passed<ul>
+<li>If you have new energy data between 11pm and midnight, it won't show up in your total for the previous day</li>
+</ul>
+</li>
+</ul>
+<p>Home Assistant would need to allow setting a timestamp with each new energy value, to improve this situation.
+The delay would still be there, but at least the values would be displayed at the correct time.</p>
+<p>You can lower the update interval for fetching energy data, to minimize the delay between Vaillant's updates and HA.
+See <a href="#seconds-between-energy-data-updates">Options</a>. But it's not recommended, since it's a lot of data to fetch
+and Vaillant may ban you temporarily with 'quota exceeded' errors.</p>
+<p>To fix data loss around midnight, the integration could fetch a longer period of time (for example a whole month).
+But then the sensor would no longer show a daily total, which would potentially mess with users' setups.
+The change from daily to monthly would also show up as a strange spike of energy usage when the update is done. </p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden="">
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </label>
+    
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+        
+          
+          <a href="automations/" class="md-footer__link md-footer__link--next" aria-label="Next: Automations &amp;amp; Cards">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Automations &amp; Cards
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Like this project? <a href="https://github.com/sponsors/signalkraft">Sponsor it on GitHub</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sponsors/signalkraft" target="_blank" rel="noopener" title="Sponsor on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/signalkraft/mypyllant-component" target="_blank" rel="noopener" title="mypyllant-component on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "code": null, "features": ["content.code.annotate", "content.tabs.link", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky", "toc.integrate", "search.suggest", "search.highlight", "search.share"], "search": {"options": {"baseUrl": ".", "bundleUrl": "search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="javascripts/tablesort.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>
