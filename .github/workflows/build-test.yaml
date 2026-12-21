@@ -80,6 +80,9 @@ jobs:
             -   name: Install latest pytest-homeassistant (${{ matrix.channel }})
                 run: |
                     uv pip install --upgrade --prerelease=${{ matrix.prerelease }} pytest-homeassistant
+                    # Apply HA's own pins (e.g. habluetooth), as an HA install would
+                    constraints=$(uv run --no-sync python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')
+                    uv pip install --prerelease=${{ matrix.prerelease }} --constraint "$constraints" pytest-homeassistant
                     uv pip show pytest-homeassistant homeassistant | grep -E '^(Name|Version)' | paste - - | sed 's/^/* /' | tee -a "$GITHUB_STEP_SUMMARY"
 
             -   name: Run pytest
