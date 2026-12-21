@@ -183,7 +183,7 @@ class DataActCoordinator(DataUpdateCoordinator[DataActData | None]):
             data = await self.hass.async_add_executor_job(
                 parse_export, export_dir(self.hass)
             )
-        except OSError, ValueError, KeyError:
+        except (OSError, ValueError, KeyError):
             _LOGGER.warning("Could not load stored EU Data Act export", exc_info=True)
             data = None
         self._set_data(data)
