@@ -304,7 +304,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
                     {"countries": ", ".join(COUNTRIES[brand].values())},
                 )
             return None, {"country": "realm_invalid"}, {}
-        except ClientError, TimeoutError:
+        except (ClientError, TimeoutError):
             return None, {"base": "cannot_connect"}, {}
         except Exception as e:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected exception", exc_info=e)
