@@ -1,0 +1,89 @@
+.md-header__button.md-logo {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+    /* Sized in rem like the header, which grows with the root font size on wider screens */
+    height: 3.6rem;
+    width: auto;
+    position: absolute;
+    /* Centers the logo vertically in the header and tabs */
+    margin-top: -0.625rem;
+}
+
+:root {
+    /* Space for the logo, which overflows the header, and a gap to the title */
+    --logo-offset: 4.2rem;
+}
+
+.md-header__title {
+    padding-left: var(--logo-offset);
+}
+
+/* Lines up the first tab's text with the header title: both grids are centered the same way, the title sits
+   1rem further in than the tab text (logo button and title margins vs. list margin and tab padding) */
+.md-tabs__list {
+    padding-left: calc(var(--logo-offset) + 1rem);
+}
+
+@media screen and (max-width: 76.2344em) {
+    .md-header__title {
+        padding-left: 0;
+    }
+}
+/* Show a link icon instead of the pilcrow next to headings */
+:root {
+    --headerlink-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg>');
+}
+
+.md-typeset .headerlink {
+    font-size: 0;
+    vertical-align: middle;
+}
+
+.md-typeset .headerlink::before {
+    content: "";
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    background-color: currentcolor;
+    -webkit-mask: var(--headerlink-icon) center / contain no-repeat;
+    mask: var(--headerlink-icon) center / contain no-repeat;
+}
+
+/* Supported brands: the first card spans the full width, countries flow into columns */
+.md-typeset .grid.cards.brands > ul > li:first-child {
+    grid-column: 1 / -1;
+}
+
+.md-typeset .grid.cards.brands > ul > li > ul {
+    columns: 11rem;
+    column-gap: 1rem;
+    margin-left: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset .grid.cards.brands > ul > li > ul > li {
+    margin: 0 0 0.3rem;
+    break-inside: avoid;
+}
+
+.md-typeset .grid.cards.brands .twemoji {
+    margin-right: 0.3rem;
+}
+
+/* Cards ending in a link (e.g. "Read more"): pin the link to the bottom, so links in the same row line up */
+.md-typeset .grid.cards > ul > li:has(> p:last-child > a:only-child) {
+    display: flex;
+    flex-direction: column;
+}
+
+.md-typeset .grid.cards > ul > li > p:last-child:has(> a:only-child) {
+    margin-top: auto;
+    padding-top: 0.8em;
+}
