@@ -10,6 +10,7 @@ from homeassistant.components.sensor import SensorStateClass
 from homeassistant.util import dt as dt_util
 from myPyllant.api import MyPyllantAPI
 from myPyllant.data_act import DataActExport, DataActRecord
+from myPyllant.models import DeviceDataBucket
 from myPyllant.tests.utils import list_data_act_test_data, load_data_act_test_data
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
@@ -379,3 +380,23 @@ async def test_import_series_statistics(hass, test_data) -> None:
     )
     assert len(statistics) == 24
     assert max(s["max"] for s in statistics) == max(v for _, v in values)
+
+
+def test_data_act_daily_energy_uses_last_day() -> None:
+    # An export spanning two days must not add both days to the daily value (#555)
+    start = datetime.datetime(2026, 12, 18, tzinfo=datetime.UTC)
+    buckets = [
+        DeviceDataBucket(
+            start_date=start + datetime.timedelta(hours=h),
+            end_date=start + datetime.timedelta(hours=h + 1),
+            value=1000.0 if h < 24 else 500.0,
+        )
+        for h in range(48)
+    ]
+    device_data = mock.MagicMock(data=buckets)
+    coordinator = mock.MagicMock(uses_data_act=True)
+    coordinator.data = {"system": {"devices_data": [[device_data]]}}
+    with mock.patch.object(DataSensor, "name", None):
+        sensor = DataSensor("system", 0, 0, coordinator)
+    assert sensor.native_value == 12000.0
+    assert sensor.last_reset == start + datetime.timedelta(days=1)

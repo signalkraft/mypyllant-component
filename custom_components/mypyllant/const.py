@@ -78,6 +78,8 @@ SERVICE_DATA_ACT_EXPORT = "data_act_export"
 DATA_ACT_EXPORT_DIR = "mypyllant"
 # Raw exports kept in DATA_ACT_EXPORT_DIR, ~20 MB each
 DATA_ACT_KEEP_EXPORTS = 7
+# Hourly energy buckets in the daily value of an EU Data Act export
+DATA_ACT_DAY_HOURS = 24
 # Local hour of the nightly export, the minute is spread per config entry
 DATA_ACT_NIGHTLY_HOUR = 4
 
