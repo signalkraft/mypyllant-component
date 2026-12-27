@@ -381,11 +381,13 @@ def is_transient_login_error(exc_info: BaseException) -> bool:
     server errors during outages of the myVAILLANT API, which shouldn't require a reauthentication.
     A login page without login form (i.e. a maintenance page) raises AuthenticationFailed before
     any credentials were sent. A rejected ALTCHA solution says nothing about the credentials either.
+    Neither does an error page: outages show "Invalid username or password" for valid credentials.
     """
     if isinstance(exc_info, AuthenticationFailed):
         return exc_info.reason in (
             AuthenticationFailedReason.NO_LOGIN_FORM,
             AuthenticationFailedReason.ALTCHA_FAILED,
+            AuthenticationFailedReason.ERROR_PAGE,
         )
     cause = exc_info.__cause__
     return isinstance(cause, ClientResponseError) and (

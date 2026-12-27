@@ -93,6 +93,11 @@ def test_is_transient_login_error():
             "Login failed", reason=AuthenticationFailedReason.ALTCHA_FAILED
         )
     )
+    assert is_transient_login_error(
+        AuthenticationFailed(
+            "Login failed", reason=AuthenticationFailedReason.ERROR_PAGE
+        )
+    )
     assert not is_transient_login_error(AuthenticationFailed("Login failed"))
     assert not is_transient_login_error(
         AuthenticationFailed(

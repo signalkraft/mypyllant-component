@@ -4,6 +4,13 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.28
+
+Bugfix release for error pages of the myVAILLANT login.
+
+* The login form and logs show Vaillant's error message instead of "Could not reach the myVAILLANT login" or a whole HTML page. Setup is still retried automatically, without asking for a new password (#562), thanks @PaulC1965 and @mjtkeijsers for the details
+* Requires myPyllant 0.9.24
+
 ## v0.9.27
 
 Bugfix release for devices that are no longer in the heating system.
