@@ -28,7 +28,7 @@ from homeassistant.helpers.event import async_track_time_change
 from myPyllant import export, report
 from myPyllant.data_act import DataActNotAvailable
 
-from .recovery import SetupRecovery
+from .recovery import SYSTEM_COORDINATOR, SetupRecovery
 
 from myPyllant.api import MyPyllantAPI
 from myPyllant.const import DEFAULT_BRAND
@@ -150,8 +150,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
     recovery = await SetupRecovery.async_get(hass, entry.entry_id)
     if next_attempt := recovery.next_setup_attempt():
+        if next_attempt == recovery.blocked_until(SYSTEM_COORDINATOR):
+            raise ConfigEntryNotReady(
+                f"myVAILLANT API paused until {next_attempt.isoformat()}"
+            )
+        # See https://github.com/signalkraft/mypyllant-component/issues/562
         raise ConfigEntryNotReady(
-            f"myVAILLANT API paused until {next_attempt.isoformat()}"
+            "Last myVAILLANT login or setup failed, "
+            f"next attempt at {next_attempt.isoformat()}"
         )
     hass.data[DOMAIN][entry.entry_id] = {"recovery": recovery}
 

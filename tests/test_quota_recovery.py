@@ -182,6 +182,14 @@ async def test_setup_makes_no_api_call_while_paused(hass, entry, api_class):
     api_class.assert_not_called()
 
 
+async def test_setup_backoff_is_not_reported_as_quota_block(hass, entry, api_class):
+    recovery = await SetupRecovery.async_get(hass, entry.entry_id)
+    recovery.record_setup_failure()
+    with pytest.raises(ConfigEntryNotReady, match="login or setup failed"):
+        await async_setup_entry(hass, entry)
+    api_class.assert_not_called()
+
+
 async def test_failed_system_refresh_backs_off(hass, entry, api_class):
     async def failed_refresh(coordinator):
         coordinator.last_update_success = False
