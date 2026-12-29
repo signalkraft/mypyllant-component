@@ -66,7 +66,7 @@
           "fetch_energy_management": "Energiemanagement-Daten abrufen",
           "fetch_eebus": "EEBUS-Daten abrufen",
           "fetch_data_act": "EU-Data-Act-Sensoren aktivieren (Daten vom Vortag, nur EU, experimentell)",
-          "data_act_nightly": "EU-Data-Act-Export einmal pro Nacht herunterladen (benötigt EU-Data-Act-Sensoren)",
+          "data_act_nightly": "EU-Data-Act-Export einmal täglich zwischen 9 und 10 Uhr herunterladen (benötigt EU-Data-Act-Sensoren)",
           "energy_source": "Quelle der Energiesensoren"
         }
       }

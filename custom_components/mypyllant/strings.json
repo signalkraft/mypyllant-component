@@ -92,7 +92,7 @@
           "fetch_energy_management": "Fetch Energy Management Data",
           "fetch_eebus": "Fetch EEBUS Data",
           "fetch_data_act": "Enable EU Data Act sensors (previous day's data, EU only, experimental)",
-          "data_act_nightly": "Download the EU Data Act export once per night (needs EU Data Act sensors)",
+          "data_act_nightly": "Download the EU Data Act export once per day, between 09:00 and 10:00 (needs EU Data Act sensors)",
           "energy_source": "Source of energy sensors"
         }
       }

@@ -37,16 +37,16 @@ In the integration's options ([Settings :material-arrow-right: Devices & service
 | Option                                    | Default        | Description                                                                                                  |
 |-------------------------------------------|----------------|--------------------------------------------------------------------------------------------------------------|
 | Enable EU Data Act sensors                | off            | Adds the sensors and statistics below. The first export is downloaded right away                             |
-| Download the EU Data Act export nightly   | off            | Downloads the previous day's export once per night, between 04:00 and 05:00                                   |
+| Download the EU Data Act export once per day | off         | Downloads the previous day's export between 09:00 and 10:00, the portal often times out at night              |
 | Source of energy sensors                  | myVAILLANT API | `EU Data Act (previous day)` fills the existing energy sensors from the export instead of the myVAILLANT API |
 
-Without the nightly download, the data only updates when you call
+Without the daily download, the data only updates when you call
 [mypyllant.data_act_export](https://my.home-assistant.io/redirect/developer_call_service/?service=mypyllant.data_act_export).
 
 ### Custom Schedule
 
 There's deliberately no interval setting: the export only changes once per day. If you want a different time, leave
-the nightly download off and call the service from your own automation:
+the daily download off and call the service from your own automation:
 
 ```yaml
 alias: Download myVAILLANT EU Data Act export
@@ -59,7 +59,7 @@ actions:
 mode: single
 ```
 
-The service updates the sensors and statistics like the nightly download does. Calling it more than once per day
+The service updates the sensors and statistics like the daily download does. Calling it more than once per day
 only downloads the same data again.
 
 ## Sensors
