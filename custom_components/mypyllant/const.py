@@ -80,8 +80,8 @@ DATA_ACT_EXPORT_DIR = "mypyllant"
 DATA_ACT_KEEP_EXPORTS = 7
 # Hourly energy buckets in the daily value of an EU Data Act export
 DATA_ACT_DAY_HOURS = 24
-# Local hour of the nightly export, the minute is spread per config entry
-DATA_ACT_NIGHTLY_HOUR = 4
+# Local hour of the daily export, the minute is spread per config entry. The portal often times out at night (#561)
+DATA_ACT_NIGHTLY_HOUR = 9
 
 WEEKDAYS_TO_RFC5545 = {
     "monday": "MO",

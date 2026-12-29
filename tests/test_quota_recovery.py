@@ -9,7 +9,11 @@ from pytest_homeassistant.common import MockConfigEntry
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from myPyllant.api import AmbisenseNoFacilityError
-from myPyllant.http_client import AuthenticationFailed, LoginEndpointInvalid
+from myPyllant.http_client import (
+    AuthenticationFailed,
+    AuthenticationFailedReason,
+    LoginEndpointInvalid,
+)
 
 from custom_components.mypyllant import async_setup_entry
 from custom_components.mypyllant.const import (
@@ -141,7 +145,16 @@ def login_error_503() -> LoginEndpointInvalid:
 
 @pytest.mark.parametrize(
     "error",
-    [login_error_503(), TimeoutError(), Exception({"error": "server_error"})],
+    [
+        login_error_503(),
+        TimeoutError(),
+        Exception({"error": "server_error"}),
+        # See https://github.com/signalkraft/mypyllant-component/issues/562
+        AuthenticationFailed(
+            "Login failed: Invalid username or password.",
+            reason=AuthenticationFailedReason.ERROR_PAGE,
+        ),
+    ],
 )
 async def test_transient_login_error_retries(hass, entry, api_class, error):
     api_class.return_value.login.side_effect = error

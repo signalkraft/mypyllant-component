@@ -1,10 +1,10 @@
 [project]
 name = "mypyllant-component"
-version = "0.9.27"
+version = "0.9.28"
 readme = "README.md"
 requires-python = ">=3.14.2"
 dependencies = [
-    "myPyllant==0.9.23",
+    "myPyllant==0.9.24",
     "requests>=2.32.0",
 ]
 
@@ -16,11 +16,11 @@ dev = [
 
 test = [
     "aioresponses~=0.7.9",
-    "croniter~=7.0.0",
+    "croniter~=8.0.0",
     "polyfactory~=3.5.0",
     "PyYAML~=6.0.1",
     # Need specific versions
-    "pytest-homeassistant==2026.12.3",
+    "pytest-homeassistant==2026.12.4",
     # Test tooling
     "freezegun",
     "pytest",
@@ -29,9 +29,9 @@ test = [
 ]
 
 lint = [
-    "mypy~=2.4.1",
+    "mypy~=2.5.0",
     "prek~=0.6.1",
-    "ruff~=0.17.7",
+    "ruff~=0.17.8",
     "types-PyYAML~=6.0.12.20240311",
 ]
 

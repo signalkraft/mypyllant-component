@@ -264,6 +264,7 @@ AUTHENTICATION_FAILED_ERRORS = {
     AuthenticationFailedReason.ALTCHA_FAILED: "altcha_failed",
     AuthenticationFailedReason.ACTION_REQUIRED: "action_required",
     AuthenticationFailedReason.REJECTED: "login_rejected",
+    AuthenticationFailedReason.ERROR_PAGE: "login_rejected",
     # The login page is down for maintenance
     AuthenticationFailedReason.NO_LOGIN_FORM: "cannot_connect",
 }

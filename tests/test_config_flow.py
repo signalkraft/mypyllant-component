@@ -101,6 +101,11 @@ async def test_user_flow_login_errors(hass: HomeAssistant, error, expected):
             "Account is disabled",
             "login_rejected",
         ),
+        (
+            AuthenticationFailedReason.ERROR_PAGE,
+            "Invalid username or password.",
+            "login_rejected",
+        ),
         (AuthenticationFailedReason.NO_LOGIN_FORM, None, "cannot_connect"),
         (AuthenticationFailedReason.UNKNOWN, None, "authentication_failed"),
     ],
