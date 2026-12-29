@@ -37,6 +37,7 @@ from myPyllant.models import (
     Circuit,
     Device,
     DeviceData,
+    DeviceDataBucket,
     System,
 )
 
@@ -51,7 +52,7 @@ from myPyllant.utils import prepare_field_value_for_dict
 
 from . import DailyDataCoordinator, SystemCoordinator
 from .data_act import async_setup_data_act_platform, create_data_act_sensors
-from .const import DOMAIN
+from .const import DATA_ACT_DAY_HOURS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -1144,9 +1145,20 @@ class DataSensor(CoordinatorEntity, SensorEntity):
         return SensorStateClass.TOTAL_INCREASING
 
     @property
+    def data_act_day_buckets(self) -> list[DeviceDataBucket]:
+        """
+        Hourly buckets of the export's last day
+
+        An export can span more than one day (#555), the daily value is only its last 24 hours
+        """
+        if not self.device_data or not self.device_data.data:
+            return []
+        return self.device_data.data[-DATA_ACT_DAY_HOURS:]
+
+    @property
     def last_reset(self) -> datetime | None:
-        if self.uses_data_act and self.device_data and self.device_data.data:
-            return self.device_data.data[0].start_date
+        if self.uses_data_act and (buckets := self.data_act_day_buckets):
+            return buckets[0].start_date
         return None
 
     @property
@@ -1154,7 +1166,9 @@ class DataSensor(CoordinatorEntity, SensorEntity):
         if not self.device_data:
             return None
         if self.uses_data_act:
-            total = sum(b.value for b in self.device_data.data if b.value is not None)
+            total = sum(
+                b.value for b in self.data_act_day_buckets if b.value is not None
+            )
             return round(total, -1) if total else 0.0
         return self.today_total_consumption
 

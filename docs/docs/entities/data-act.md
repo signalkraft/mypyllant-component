@@ -64,8 +64,8 @@ only downloads the same data again.
 
 ## Sensors
 
-These sensors are added to the existing devices (names depend on your home and devices). "Daily" values cover the
-day of the newest export, see the `data_start` and `data_end` attributes.
+These sensors are added to the existing devices (names depend on your home and devices). An export can
+span two days, "daily" values cover its last 24 hours, up to the `data_end` attribute.
 
 | Entity                                                         | Unit | Notes                                                                       |
 |----------------------------------------------------------------|------|-----------------------------------------------------------------------------|
@@ -104,7 +104,7 @@ export:
 
 * Their `... (hourly)` statistics, which are the ones to use in the energy dashboard, are written with the export's
   hourly meter readings, so the energy shows up in the right hours one day later
-* The sensor's state is the total of the export's day instead of today's total
+* The sensor's state is the total of the export's last 24 hours instead of today's total
 * No myVAILLANT API requests are needed for energy data, which avoids "quota exceeded" errors
 * If no export is available yet, the myVAILLANT API is used
 
