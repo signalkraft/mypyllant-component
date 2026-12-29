@@ -4,6 +4,14 @@ Newest release first. A new `## vX.Y.Z` section at the top is released automatic
 (see `.github/workflows/auto-release.yaml`); its text becomes the GitHub release notes.
 Format: one sentence, then `*` bullets of user-visible changes with issue refs and thanks.
 
+## v0.9.29
+
+Bugfix release for daily EU Data Act values that covered two days.
+
+* Energy sensors with `EU Data Act (previous day)` as source and the daily EU Data Act sensors (compressor starts and runtimes, frequency, temperatures, efficiency, faults, grid load limitation) only cover the last 24 hours of an export. Values that were added up over two days drop to about half (#555), thanks @pascalou7777 and @elbebass for reporting
+* The automatic EU Data Act export is downloaded between 09:00 and 10:00 instead of 04:00 and 05:00, when the portal often times out (#561), thanks @samuele87 and @pascalou7777 for reporting
+* Requires myPyllant 0.9.25
+
 ## v0.9.28
 
 Bugfix release for error pages of the myVAILLANT login.
